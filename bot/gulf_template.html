@@ -1,0 +1,676 @@
+<title>{{JOB_TITLE}} | Gulf Jobs 2026 | jobscheck.in</title>
+<meta name='description' content='{{JOB_DESCRIPTION}}'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-100: #f1f5f9;
+    --slate-50:  #f8fafc;
+
+    --gold-500:  #d97706;
+    --gold-400:  #f59e0b;
+    --gold-100:  #fef3c7;
+    --gold-50:   #fffbeb;
+
+    --teal-600:  #0d9488;
+    --teal-700:  #0f766e;
+    --teal-50:   #f0fdfa;
+
+    --red-600:   #dc2626;
+    --green-600: #16a34a;
+    --green-50:  #f0fdf4;
+
+    --white:   #ffffff;
+    --border:  #e2e8f0;
+    --shadow:    0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  }
+
+  .gulf-wrap {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 16px 50px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--slate-800);
+    line-height: 1.6;
+    background-color: var(--slate-50);
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .gulf-hero {
+    background: linear-gradient(135deg, #0c1445 0%, #1a3a5c 50%, #0d4f4f 100%);
+    color: var(--white);
+    padding: 40px 28px 36px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .gulf-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .gulf-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* Company logo in hero */
+  .gulf-logo-wrap {
+    margin: 0 auto 16px;
+    width: 80px; height: 80px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .gulf-logo-wrap img {
+    width: 64px; height: 64px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .gulf-logo-placeholder {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold-400);
+  }
+
+  /* Verification badge */
+  .gulf-verify-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .gulf-verify-badge.verified   { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; }
+  .gulf-verify-badge.pending    { background: #78350f; color: #fde68a; border: 1px solid #d97706; }
+  .gulf-verify-badge.unverified { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
+
+  .gulf-company-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--gold-400);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+  }
+  .gulf-hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    color: var(--white) !important;
+    position: relative;
+  }
+  .gulf-hero h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #94a3b8 !important;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .gulf-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+  }
+  .gulf-hero-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #e2e8f0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .gulf-hero-pill span { color: var(--gold-400); font-weight: 700; }
+
+  /* ── BANNER (Gulf alert) ──────────────────────────── */
+  .gulf-banner-bar {
+    background: linear-gradient(90deg, #1e3a5f, #0d5f5f);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .gulf-banner-bar .icon { font-size: 28px; flex-shrink: 0; }
+  .gulf-banner-bar p   { margin: 0; font-size: 14px; color: #cbd5e1; }
+  .gulf-banner-bar h3  { margin: 0 0 4px; font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 700; color: var(--gold-400); }
+
+  /* ── INFO GRID ────────────────────────────────────── */
+  .gulf-info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .gulf-info-card {
+    flex: 1;
+    min-width: 200px;
+    max-width: 260px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold-400);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .gulf-info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px -4px rgba(0,0,0,0.08);
+  }
+  .gulf-info-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slate-500);
+    margin-bottom: 8px;
+  }
+  .gulf-info-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+
+  /* ── SECTION CARDS ────────────────────────────────── */
+  .gulf-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .gulf-card-head {
+    background: linear-gradient(135deg, var(--slate-900) 0%, #1a3a5c 100%);
+    color: var(--white);
+    padding: 14px 22px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    margin: 0;
+  }
+  .gulf-card-head::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--gold-400);
+    border-radius: 2px;
+  }
+  .gulf-card-head.teal::before { background: var(--teal-600); }
+  .gulf-card-head.green::before { background: var(--green-600); }
+  .gulf-card-body { padding: 24px; }
+
+  /* ── DETAIL TABLE ─────────────────────────────────── */
+  .gulf-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  .gulf-details-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--slate-100);
+  }
+  .gulf-details-table tr:last-child td { border-bottom: none; }
+  .gulf-details-table td:first-child {
+    font-weight: 600;
+    color: var(--slate-500);
+    width: 35%;
+  }
+  .gulf-details-table td:last-child {
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+  .gulf-details-table tr:nth-child(even) { background: var(--slate-50); }
+
+  /* ── LIST STYLING ─────────────────────────────────── */
+  .gulf-card-body ul, .gulf-card-body ol {
+    margin-left: 10px;
+    padding-left: 15px;
+  }
+  .gulf-card-body li { margin-bottom: 10px; line-height: 1.6; }
+  .gulf-card-body p  { margin-bottom: 14px; }
+
+  .resp-section ul, .req-section ul {
+    list-style: none; padding-left: 0; margin-left: 0;
+  }
+  .resp-section li { position: relative; padding-left: 26px; }
+  .resp-section li::before { content: "⚡"; position: absolute; left: 0; top: 1px; font-size: 13px; }
+  .req-section li  { position: relative; padding-left: 26px; }
+  .req-section li::before {
+    content: "✔"; position: absolute; left: 0; top: 1px;
+    color: var(--teal-600); font-weight: bold; font-size: 14px;
+  }
+
+  /* ── SKILLS BADGES ────────────────────────────────── */
+  .skills-section ul {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    list-style: none; padding: 0 !important; margin: 0 !important;
+  }
+  .skills-section li {
+    background: var(--gold-50);
+    color: var(--gold-500);
+    border: 1px solid #fcd34d;
+    font-size: 13px; font-weight: 700;
+    padding: 6px 14px; border-radius: 30px; margin: 0 !important;
+    transition: background 0.2s;
+  }
+  .skills-section li:hover { background: var(--gold-100); }
+
+  /* ── APPLY CTA ────────────────────────────────────── */
+  .gulf-apply-block { text-align: center; margin: 36px 0; }
+  .gulf-btn-apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: var(--white) !important;
+    padding: 18px 44px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 10px 20px -4px rgba(217, 119, 6, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .gulf-btn-apply:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 28px -4px rgba(217, 119, 6, 0.5);
+  }
+
+  /* ── SECURITY WARNING ─────────────────────────────── */
+  .gulf-warning-card {
+    background: #fff7ed;
+    border-left: 4px solid #f97316;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    color: #7c2d12;
+    box-shadow: var(--shadow);
+  }
+  .gulf-warning-card strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14.5px;
+    color: #7c2d12;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .gulf-warning-card ul { margin: 0; padding-left: 18px; }
+  .gulf-warning-card li { margin-bottom: 5px; }
+
+  /* ── FAQ ──────────────────────────────────────────── */
+  .gulf-faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+  .gulf-faq-item:last-child { border-bottom: none; }
+  .gulf-faq-q {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: #1a3a5c; margin-bottom: 6px;
+    display: flex; gap: 8px;
+  }
+  .gulf-faq-q::before { content: "Q."; color: var(--gold-500); }
+  .gulf-faq-a { font-size: 14px; color: var(--slate-600); padding-left: 22px; line-height: 1.6; }
+
+  /* ── DISCLAIMER ───────────────────────────────────── */
+  .gulf-disclaimer {
+    background: var(--slate-100);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--slate-500);
+    text-align: center;
+    margin-top: 32px;
+  }
+  .gulf-disclaimer strong { color: var(--slate-800); }
+
+  /* ── RESPONSIVE ───────────────────────────────────── */
+  @media (max-width: 768px) {
+    .gulf-hero h1  { font-size: 22px; }
+    .gulf-hero h2  { font-size: 15px; }
+    .gulf-info-grid { gap: 12px; }
+  }
+  @media (max-width: 480px) {
+    .gulf-details-table td { display: block; width: 100% !important; padding: 8px 12px; }
+    .gulf-details-table td:first-child { border-bottom: none; padding-bottom: 0; color: var(--slate-400); }
+  }
+</style>
+
+<div class="gulf-wrap">
+  <!-- HOMEPAGE EXCERPT -->
+  <p class="homepage-excerpt" style="font-size: 15px; font-weight: 600; color: var(--red-600); margin-bottom: 15px;">
+    ⏳ Last Date to Apply: {{LAST_DATE}}
+  </p>
+
+  <!-- COUNTDOWN TIMER -->
+  <div id="countdown-timer" class="gulf-warning-card" style="display: none; background-color: var(--amber-50); border-left: 4px solid var(--amber-500); text-align: center; margin-bottom: 20px;">
+    <strong>⏳ Application Closing Soon!</strong>
+    <div id="timer-display" style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: var(--amber-900); margin-top: 8px;">-- Days : -- Hrs : -- Mins</div>
+  </div>
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <div class="gulf-hero">
+    <!-- Verification Badge -->
+    <div id="verifyBadgeWrap" style="margin-bottom:12px;"></div>
+
+    <!-- Company Logo -->
+    <div class="gulf-logo-wrap" id="logoWrap">
+      <span class="gulf-logo-placeholder" id="logoPlaceholder">🌍</span>
+    </div>
+
+    <div class="gulf-company-label">{{COMPANY_NAME}}</div>
+    <h1>{{JOB_TITLE}}</h1>
+    <h2>{{POST_NAME}}</h2>
+
+    <div class="gulf-hero-pills">
+      <div class="gulf-hero-pill">📍 <span>{{JOB_LOCATION}}</span></div>
+      <div class="gulf-hero-pill">💼 <span>{{JOB_TYPE}}</span></div>
+      <div class="gulf-hero-pill">💰 <span>{{SALARY}}</span></div>
+      <div class="gulf-hero-pill">💻 <span>{{WORK_MODE}}</span></div>
+    </div>
+  </div>
+
+  <!-- ── GULF ALERT BANNER ─────────────────────────────── -->
+  <div class="gulf-banner-bar">
+    <div class="icon">🌍</div>
+    <div>
+      <h3>Gulf &amp; Middle-East Opportunity — 2026</h3>
+      <p>Verified international job listing. Always apply via the official company portal.</p>
+    </div>
+  </div>
+
+  <!-- ── QUICK INFO GRID ───────────────────────────────── -->
+  <div class="gulf-info-grid">
+    <div class="gulf-info-card">
+      <div class="gulf-info-label">Experience Required</div>
+      <div class="gulf-info-value">{{EXPERIENCE}}</div>
+    </div>
+    <div class="gulf-info-card">
+      <div class="gulf-info-label">Salary / Package</div>
+      <div class="gulf-info-value">{{SALARY}}</div>
+    </div>
+    <div class="gulf-info-card">
+      <div class="gulf-info-label">Work Mode</div>
+      <div class="gulf-info-value">{{WORK_MODE}}</div>
+    </div>
+    <div class="gulf-info-card">
+      <div class="gulf-info-label">Openings</div>
+      <div class="gulf-info-value">{{OPENINGS}}</div>
+    </div>
+  </div>
+
+  <!-- ── JOB OVERVIEW ──────────────────────────────────── -->
+  <div class="gulf-card">
+    <h2 class="gulf-card-head">Job Overview</h2>
+    <div class="gulf-card-body">{{JOB_DESCRIPTION}}</div>
+  </div>
+
+  <!-- ── KEY DETAILS TABLE ─────────────────────────────── -->
+  <div class="gulf-card">
+    <h2 class="gulf-card-head teal">Key Job Details</h2>
+    <div class="gulf-card-body" style="padding:12px 0;">
+      <table class="gulf-details-table">
+        <tr class="gdetail-row"><td>Company</td><td>{{COMPANY_NAME}}</td></tr>
+        <tr class="gdetail-row"><td>Job Role</td><td>{{POST_NAME}}</td></tr>
+        <tr class="gdetail-row"><td>Experience</td><td>{{EXPERIENCE}}</td></tr>
+        <tr class="gdetail-row"><td>Salary</td><td>{{SALARY}}</td></tr>
+        <tr class="gdetail-row"><td>Job Type</td><td>{{JOB_TYPE}}</td></tr>
+        <tr class="gdetail-row"><td>Work Mode</td><td>{{WORK_MODE}}</td></tr>
+        <tr class="gdetail-row"><td>Openings</td><td>{{OPENINGS}}</td></tr>
+        <tr class="gdetail-row"><td>Location</td><td>{{JOB_LOCATION}}</td></tr>
+        <tr class="gdetail-row"><td>Last Date</td><td>{{LAST_DATE}}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── RESPONSIBILITIES ──────────────────────────────── -->
+  <div class="gulf-card resp-section">
+    <h2 class="gulf-card-head">Key Responsibilities</h2>
+    <div class="gulf-card-body">{{RESPONSIBILITIES_LIST}}</div>
+  </div>
+
+  <!-- ── REQUIREMENTS ──────────────────────────────────── -->
+  <div class="gulf-card req-section">
+    <h2 class="gulf-card-head teal">Requirements &amp; Qualifications</h2>
+    <div class="gulf-card-body">{{REQUIREMENTS_LIST}}</div>
+  </div>
+
+  <!-- ── SKILLS ─────────────────────────────────────────── -->
+  <div class="gulf-card skills-section">
+    <h2 class="gulf-card-head green">Required Skills</h2>
+    <div class="gulf-card-body">{{SKILLS_LIST}}</div>
+  </div>
+
+  <!-- ── ABOUT COMPANY ─────────────────────────────────── -->
+  <div class="gulf-card" style="border-top:3px solid var(--gold-400);">
+    <h2 class="gulf-card-head">About {{COMPANY_NAME}}</h2>
+    <div class="gulf-card-body"><p>{{ABOUT_COMPANY}}</p></div>
+  </div>
+
+  <!-- ── SAFETY WARNING ───────────────────────────────── -->
+  <div class="gulf-warning-card">
+    <strong>⚠️ Important Safety Advisory — Gulf Jobs</strong>
+    <ul>
+      <li>This job is sourced from official career portals and verified sources only.</li>
+      <li><strong>Never pay any fee</strong> for visa processing, work permit, or job placement to a third-party recruiter.</li>
+      <li>Be cautious of agents on WhatsApp, Telegram, or Instagram promising Gulf jobs without official documentation.</li>
+      <li>Verify visa requirements and work permit status directly with the employer or Indian embassy.</li>
+      <li>Only apply via the official "Apply Now" link provided below.</li>
+    </ul>
+  </div>
+
+  <!-- ── APPLY CTA ─────────────────────────────────────── -->
+  <div class="gulf-apply-block">
+    <a href="{{APPLY_ONLINE_LINK}}" id="applyButton" target="_blank" class="gulf-btn-apply" style="margin-bottom: 15px;">
+      🚀 Apply Now via Official Portal
+    </a>
+    
+    <!-- SHARE BUTTONS -->
+    <div style="margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+      <a href="https://api.whatsapp.com/send?text=Gulf%20Job:%20{{JOB_TITLE}}%20at%20https://jobscheck.in" target="_blank" style="background: #25D366; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+        💬 Share on WhatsApp
+      </a>
+      <a href="https://t.me/share/url?url=https://jobscheck.in&text={{JOB_TITLE}}" target="_blank" style="background: #0088cc; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+        ✈️ Share on Telegram
+      </a>
+    </div>
+  </div>
+
+  <!-- ── FAQ ───────────────────────────────────────────── -->
+  <div class="gulf-card" id="faqCard" style="margin-top:28px;">
+    <h2 class="gulf-card-head">Frequently Asked Questions</h2>
+    <div class="gulf-card-body" style="padding:16px 24px;">
+      {{FAQ_CONTENT}}
+    </div>
+  </div>
+
+  <!-- ── DISCLAIMER ────────────────────────────────────── -->
+  <div class="gulf-disclaimer">
+    <strong>Disclaimer:</strong> This Gulf job listing is aggregated from official company career portals and verified
+    Gulf recruitment channels. JobsCheck.in is not a recruiter or placement agency. Candidates should verify all
+    details directly on the company's official website. {{GULF_DISCLAIMER_HTML}}
+  </div>
+
+  <!-- Source Credit -->
+  {{SOURCE_CREDIT}}
+
+  <!-- Schema -->
+  {{FAQ_SCHEMA}}
+  {{JOBPOSTING_SCHEMA}}
+
+</div>
+
+<script>
+  // ── Cleanup "Not Mentioned" rows and pills ─────────────────────────────────
+  const BAD = ['not mentioned','n/a','not specified','null','','private','private jobs'];
+
+  document.querySelectorAll('.gdetail-row').forEach(row => {
+    const cells = row.querySelectorAll('td');
+    if (cells.length === 2) {
+      if (BAD.includes(cells[1].textContent.trim().toLowerCase())) {
+        row.style.display = 'none';
+      }
+      const href = '{{APPLY_ONLINE_LINK}}';
+      if (href.includes('emigrate.gov.in') && cells[0].textContent.trim().toLowerCase() === 'company') {
+        cells[0].textContent = 'Recruiting Agent';
+      }
+    }
+  });
+
+  document.querySelectorAll('.gulf-hero-pill').forEach(pill => {
+    const span = pill.querySelector('span');
+    if (span && BAD.includes(span.textContent.trim().toLowerCase()))
+      pill.style.display = 'none';
+  });
+
+  document.querySelectorAll('.gulf-info-card').forEach(card => {
+    const val = card.querySelector('.gulf-info-value');
+    if (val && BAD.includes(val.textContent.trim().toLowerCase()))
+      card.style.display = 'none';
+  });
+
+  // ── FAQ hide if empty ───────────────────────────────────────────────────────
+  const faqCard = document.getElementById('faqCard');
+  if (faqCard && faqCard.querySelector('.gulf-card-body').textContent.trim() === '')
+    faqCard.style.display = 'none';
+
+  // ── Company Logo Injection ─────────────────────────────────────────────────
+  var companyLogoUrl = '{{COMPANY_LOGO_URL}}';
+  var companyLogoAlt = '{{COMPANY_NAME}}';
+  var logoWrap = document.getElementById('logoWrap');
+  if (logoWrap && companyLogoUrl && companyLogoUrl !== '' && companyLogoUrl !== 'Not Mentioned' && !companyLogoUrl.includes('{{')) {
+    logoWrap.innerHTML = '<img src="' + companyLogoUrl + '" alt="' + companyLogoAlt + ' logo" '
+      + 'style="width:64px;height:64px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;" '
+      + 'onerror="this.parentElement.innerHTML=\'<span class=gulf-logo-placeholder>🏢</span>\'"/>';
+  }
+
+  // ── Countdown Timer Logic ──────────────────────────────────────────────────
+  const lastDateStr = '{{LAST_DATE}}';
+  if (lastDateStr && lastDateStr !== 'Not Mentioned' && !lastDateStr.includes('{{')) {
+    const targetDate = new Date(lastDateStr).getTime();
+    if (!isNaN(targetDate)) {
+      document.getElementById('countdown-timer').style.display = 'block';
+      const timerInterval = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+        
+        if (distance < 0) {
+          clearInterval(timerInterval);
+          document.getElementById('timer-display').innerHTML = "EXPIRED";
+          return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        
+        document.getElementById('timer-display').innerHTML = days + "d : " + hours + "h : " + minutes + "m";
+      }, 1000);
+    }
+  }
+
+  // ── Verification badge ─────────────────────────────────────────────────────
+  const verifyStatus = '{{verification_status}}';
+  const badgeWrap    = document.getElementById('verifyBadgeWrap');
+  if (badgeWrap && verifyStatus) {
+    const statusMap = {
+      verified:   { cls: 'verified',   icon: '✅', label: 'Verified Source' },
+      pending:    { cls: 'pending',    icon: '🟡', label: 'Pending Verification' },
+      rejected:   { cls: 'unverified', icon: '🔴', label: 'Unverified — Apply with Caution' },
+    };
+    const s = statusMap[verifyStatus.toLowerCase()] || statusMap['pending'];
+    badgeWrap.innerHTML =
+      `<span class="gulf-verify-badge ${s.cls}">${s.icon} ${s.label}</span>`;
+  }
+
+  // ── Apply button guard ─────────────────────────────────────────────────────
+  const applyBtn = document.getElementById('gulfApplyBtn');
+  if (applyBtn) {
+    const href = applyBtn.getAttribute('href') || '';
+    if (!href || BAD.includes(href.toLowerCase()) || href.includes('Not%20Mentioned')) {
+      applyBtn.style.display = 'none';
+    } else if (href.includes('emigrate.gov.in')) {
+      // Hide the apply button completely for eMigrate direct walk-in listings to retain users
+      applyBtn.style.display = 'none';
+      const applyBlock = document.querySelector('.gulf-apply-block');
+      if (applyBlock) applyBlock.style.display = 'none';
+      
+      // Update security warning to match eMigrate details
+      const warningItems = document.querySelectorAll('.gulf-warning-card li');
+      warningItems.forEach(li => {
+        if (li.textContent.includes('Apply Now') || li.textContent.includes('apply via') || li.textContent.includes('official "Apply Now"')) {
+          li.innerHTML = 'Verify the Recruiting Agent (RA) registration number on the official eMigrate portal before proceeding.';
+        }
+      });
+
+      // Update safety warning card title/advisory
+      const warningCard = document.querySelector('.gulf-warning-card');
+      if (warningCard) {
+        const advisoryTitle = warningCard.querySelector('strong');
+        if (advisoryTitle) advisoryTitle.textContent = '⚠️ Important Safety Advisory — eMigrate Overseas Jobs';
+        // Replace "private corporate career listing" with "government-verified overseas listing"
+        const warningText = warningCard.innerHTML;
+        if (warningText.includes('private corporate career listing')) {
+          warningCard.innerHTML = warningText.replace('private corporate career listing', 'government-verified overseas listing');
+        }
+      }
+
+      // Update the disclaimer text dynamically
+      const disclaimerEl = document.querySelector('.gulf-disclaimer');
+      if (disclaimerEl) {
+        disclaimerEl.innerHTML = `<strong>Disclaimer:</strong> This overseas job listing is sourced from eMigrate.gov.in, the official portal of the Ministry of External Affairs, Government of India. JobsCheck.in is an information aggregator helping candidates find verified overseas opportunities. We do not charge any fees or represent any Recruiting Agents. Candidates should verify the Recruiting Agent's registration number directly on the official eMigrate portal.`;
+      }
+    }
+  }
+</script>

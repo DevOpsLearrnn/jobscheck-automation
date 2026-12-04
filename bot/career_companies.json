@@ -1,0 +1,99 @@
+{
+  "greenhouse": [
+    { "name": "Airbnb", "slug": "airbnb" },
+    { "name": "Stripe", "slug": "stripe" },
+    { "name": "Figma", "slug": "figma" },
+    { "name": "Scale AI", "slug": "scaleai" },
+    { "name": "Airtable", "slug": "airtable" },
+    { "name": "Discord", "slug": "discord" },
+    { "name": "Duolingo", "slug": "duolingo" },
+    { "name": "Reddit", "slug": "reddit" },
+    { "name": "Pinterest", "slug": "pinterest" },
+    { "name": "Elastic", "slug": "elastic" },
+    { "name": "Databricks", "slug": "databricks" },
+    { "name": "Vercel", "slug": "vercel" },
+    { "name": "Cloudflare", "slug": "cloudflare" },
+    { "name": "Twilio", "slug": "twilio" },
+    { "name": "Brex", "slug": "brex" },
+    { "name": "Datadog", "slug": "datadog" },
+    { "name": "Grafana Labs", "slug": "grafanalabs" },
+    { "name": "GitLab", "slug": "gitlab" },
+    { "name": "HubSpot", "slug": "hubspot" },
+    { "name": "Instacart", "slug": "instacart" },
+    { "name": "Intercom", "slug": "intercom" },
+    { "name": "Klaviyo", "slug": "klaviyo" },
+    { "name": "MongoDB", "slug": "mongodb" },
+    { "name": "Okta", "slug": "okta" },
+    { "name": "Pagerduty", "slug": "pagerduty" },
+    { "name": "Postman", "slug": "postman" },
+    { "name": "Robinhood", "slug": "robinhood" },
+    { "name": "Squarespace", "slug": "squarespace" },
+    { "name": "Twitch", "slug": "twitch" },
+    { "name": "Waymo", "slug": "waymo" },
+    { "name": "Zscaler", "slug": "zscaler" },
+    { "name": "Coinbase", "slug": "coinbase" },
+    { "name": "Asana", "slug": "asana" },
+    { "name": "Gusto", "slug": "gusto" },
+    { "name": "Lattice", "slug": "lattice" },
+    { "name": "Mixpanel", "slug": "mixpanel" },
+    { "name": "Remote", "slug": "remote" },
+    { "name": "Typeface", "slug": "typeface" },
+    { "name": "Typeform", "slug": "typeform" },
+    { "name": "Webflow", "slug": "webflow" },
+    { "name": "Anthropic", "slug": "anthropic" },
+    { "name": "Descript", "slug": "descript" }
+  ],
+  "lever": [
+    { "name": "Atlassian", "slug": "atlassian" },
+    { "name": "Netflix", "slug": "netflix" },
+    { "name": "Medium", "slug": "medium" }
+  ],
+  "ashby": [
+    { "name": "Notion", "slug": "notion" },
+    { "name": "Benchling", "slug": "benchling" },
+    { "name": "Confluent", "slug": "confluent" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Linear", "slug": "linear" },
+    { "name": "Plaid", "slug": "plaid" },
+    { "name": "Quora", "slug": "quora" },
+    { "name": "Runway", "slug": "runway" },
+    { "name": "Sentry", "slug": "sentry" },
+    { "name": "Strava", "slug": "strava" },
+    { "name": "Stytch", "slug": "stytch" },
+    { "name": "SurveyMonkey", "slug": "surveymonkey" },
+    { "name": "Perplexity", "slug": "perplexity" },
+    { "name": "ElevenLabs", "slug": "elevenlabs" },
+    { "name": "Writer", "slug": "writer" },
+    { "name": "Harvey", "slug": "harvey" },
+    { "name": "Magic Eden", "slug": "magiceden" },
+    { "name": "Supabase", "slug": "supabase" },
+    { "name": "Resend", "slug": "resend" },
+    { "name": "Zed", "slug": "zed" }
+  ],
+  "remoteok": {
+    "tags": [
+      "python", "engineer", "dev", "data", "finance", "hr", "react",
+      "javascript", "node", "aws", "cloud", "backend", "frontend",
+      "devops", "kubernetes", "golang", "java", "typescript", "sql",
+      "machine-learning", "ai", "product", "design", "ux", "qa", "testing"
+    ],
+    "limit": 15
+  },
+  "weworkremotely": {
+    "enabled": true,
+    "categories": ["programming", "devops-sysadmin", "design-ui-ux", "product"],
+    "limit": 10
+  },
+  "smartrecruiters": [
+    { "name": "Visa", "slug": "visa" },
+    { "name": "SmartRecruiters", "slug": "smartrecruiters" }
+  ],
+  "jobvite": [
+    { "name": "Splunk", "slug": "splunk" },
+    { "name": "Hulu", "slug": "hulu" }
+  ],
+  "jobgether": {
+    "enabled": true,
+    "limit": 10
+  }
+}

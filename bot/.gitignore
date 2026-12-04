@@ -1,0 +1,17 @@
+.env
+visited_urls.txt
+logos/
+shorts/
+*.webp
+*.gif
+__pycache__/
+*.pyc
+*.pyo
+jobscheck.db
+*.db
+*.log
+scratch/
+test_*.html
+test_*.webp
+banner_*.webp
+ui_test_result.html

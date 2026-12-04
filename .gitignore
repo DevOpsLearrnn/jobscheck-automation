@@ -1,0 +1,21 @@
+# Secrets & Credentials
+.env
+**/.env
+*.pem
+*.key
+bot/social_settings.json
+bot/token*.json
+bot/client_secret*.json
+bot/gen-lang-client-*.json
+bot/.fb_token_set_date
+
+# Python / OS / Generated Media
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.log
+bot/shorts/*.mp4
+bot/shorts/*.gif
+bot/banner_*.webp
+bot/visited_urls.txt
+bot/visited_updates.txt

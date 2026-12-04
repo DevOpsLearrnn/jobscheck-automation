@@ -1,0 +1,671 @@
+<title>{{JOB_TITLE}} | jobscheck.in</title>
+<meta name='description' content='{{JOB_DESCRIPTION}}'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+
+<!-- Fonts -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+  
+  :root {
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    
+    --indigo-600: #4f46e5;
+    --indigo-700: #4338ca;
+    --indigo-50: #e0e7ff;
+    
+    --teal-600: #0d9488;
+    --teal-700: #0f766e;
+    --teal-50: #f0fdfa;
+    
+    --red-600: #dc2626;
+    --red-700: #b91c1c;
+    
+    --amber-500: #d97706;
+    --amber-50: #fef3c7;
+    --amber-900: #78350f;
+    
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  }
+
+  .priv-wrap {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--slate-800);
+    line-height: 1.6;
+    background-color: var(--slate-50);
+  }
+
+  /* --- GULF BANNER --- */
+  .gulf-banner {
+    margin-bottom: 20px;
+  }
+
+  /* --- HERO BLOCK --- */
+  .priv-hero {
+    background: linear-gradient(135deg, var(--slate-900) 0%, #1e1b4b 100%);
+    color: var(--white);
+    padding: 36px 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+  .priv-hero::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(79,70,229,0.15) 0%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+  }
+  .priv-hero .company-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--indigo-50);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+  }
+  .priv-hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    color: var(--white) !important;
+  }
+  .priv-hero h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #cbd5e1 !important;
+    margin-bottom: 20px;
+  }
+  .priv-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .priv-hero-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f1f5f9;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .priv-hero-pill span {
+    color: #a5b4fc;
+    font-weight: 600;
+  }
+
+  /* --- GRID INFO --- */
+  .priv-info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .priv-info-card {
+    flex: 1;
+    min-width: 220px;
+    max-width: 280px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .priv-info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+  }
+  .priv-info-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slate-500);
+    margin-bottom: 6px;
+  }
+  .priv-info-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+
+  /* --- SECTION CARDS --- */
+  .priv-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .priv-card-head {
+    background: var(--slate-900);
+    color: var(--white);
+    padding: 14px 20px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    margin: 0;
+  }
+  .priv-card-head::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--indigo-600);
+    border-radius: 2px;
+  }
+  .priv-card-head.teal-head::before {
+    background: var(--teal-600);
+  }
+  .priv-card-head.slate-head::before {
+    background: var(--slate-500);
+  }
+  .priv-card-body {
+    padding: 24px;
+  }
+
+  /* --- DETAIL TABLES --- */
+  .priv-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  .priv-details-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--slate-100);
+  }
+  .priv-details-table tr:last-child td {
+    border-bottom: none;
+  }
+  .priv-details-table td:first-child {
+    font-weight: 600;
+    color: var(--slate-500);
+    width: 35%;
+  }
+  .priv-details-table td:last-child {
+    font-weight: 700;
+    color: var(--slate-900);
+  }
+  .priv-details-table tr:nth-child(even) {
+    background-color: var(--slate-50);
+  }
+
+  /* --- LIST STYLING --- */
+  .priv-card-body ul, .priv-card-body ol {
+    margin-left: 10px;
+    padding-left: 15px;
+  }
+  .priv-card-body li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .priv-card-body p {
+    margin-bottom: 14px;
+  }
+  
+  /* Apply list style icons */
+  .resp-section ul, .req-section ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin-left: 0;
+  }
+  .resp-section li {
+    position: relative;
+    padding-left: 24px;
+  }
+  .resp-section li::before {
+    content: "⚡";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 13px;
+  }
+  .req-section li {
+    position: relative;
+    padding-left: 24px;
+  }
+  .req-section li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--teal-600);
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  /* --- SKILLS BADGES --- */
+  .skills-section ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style-type: none;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .skills-section li {
+    background-color: var(--indigo-50);
+    color: var(--indigo-700);
+    border: 1px solid #c7d2fe;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin: 0 !important;
+    transition: background-color 0.2s;
+  }
+  .skills-section li:hover {
+    background-color: #cbd5e1;
+  }
+
+  /* --- APPLY SECTION --- */
+  .priv-apply-block {
+    text-align: center;
+    margin: 36px 0;
+  }
+  .priv-btn-apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--indigo-600) 0%, #312e81 100%);
+    color: var(--white) !important;
+    padding: 16px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 16.5px;
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .priv-btn-apply:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 20px -3px rgba(79, 70, 229, 0.4);
+  }
+
+  /* --- SECURITY WARNING --- */
+  .priv-warning-card {
+    background-color: var(--amber-50);
+    border-left: 4px solid var(--amber-500);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    color: var(--amber-900);
+    box-shadow: var(--shadow);
+  }
+  .priv-warning-card strong {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    color: var(--amber-900);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .priv-warning-card ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .priv-warning-card li {
+    margin-bottom: 4px;
+  }
+
+  /* --- FAQ --- */
+  .priv-faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .priv-faq-item:last-child {
+    border-bottom: none;
+  }
+  .priv-faq-q {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--indigo-700);
+    margin-bottom: 6px;
+    display: flex;
+    gap: 8px;
+  }
+  .priv-faq-q::before {
+    content: "Q.";
+    color: var(--slate-900);
+  }
+  .priv-faq-a {
+    font-size: 14px;
+    color: var(--slate-600);
+    padding-left: 22px;
+    line-height: 1.6;
+  }
+
+  /* --- DISCLAIMER --- */
+  .priv-disclaimer {
+    background-color: var(--slate-100);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--slate-500);
+    text-align: center;
+    margin-top: 30px;
+  }
+  .priv-disclaimer strong {
+    color: var(--slate-800);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    .priv-info-grid {
+      gap: 12px;
+    }
+    .priv-hero h1 {
+      font-size: 22px;
+    }
+    .priv-hero h2 {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 480px) {
+    .priv-details-table td {
+      display: block;
+      width: 100% !important;
+      padding: 8px 12px;
+    }
+    .priv-details-table td:first-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      color: var(--slate-400);
+    }
+  }
+</style>
+
+<div class="priv-wrap">
+  <!-- HOMEPAGE EXCERPT -->
+  <p class="homepage-excerpt" style="font-size: 15px; font-weight: 600; color: var(--red-600); margin-bottom: 15px;">
+    ⏳ Last Date to Apply: {{LAST_DATE}}
+  </p>
+
+  <!-- COUNTDOWN TIMER -->
+  <div id="countdown-timer" class="priv-warning-card" style="display: none; background-color: var(--amber-50); border-left: 4px solid var(--amber-500); text-align: center; margin-bottom: 20px;">
+    <strong>⏳ Application Closing Soon!</strong>
+    <div id="timer-display" style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: var(--amber-900); margin-top: 8px;">-- Days : -- Hrs : -- Mins</div>
+  </div>
+
+  <!-- GULF BANNER -->
+  <div class="gulf-banner">
+    {{GULF_BANNER_HTML}}
+  </div>
+
+  <!-- HERO -->
+  <div class="priv-hero">
+    <!-- Company Logo -->
+    <div class="priv-logo-wrap" id="logoWrap" style="margin: 0 auto 16px; width: 80px; height: 80px; border-radius: 16px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; backdrop-filter: blur(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+      <span class="priv-logo-placeholder" id="logoPlaceholder" style="font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800; color: #a5b4fc;">💼</span>
+    </div>
+
+    <div class="company-badge">{{COMPANY_NAME}}</div>
+    <h1>{{JOB_TITLE}}</h1>
+    <h2>{{POST_NAME}}</h2>
+    <div class="priv-hero-meta">
+      <div class="priv-hero-pill">📍 Location: <span>{{JOB_LOCATION}}</span></div>
+      <div class="priv-hero-pill">💼 Type: <span>{{JOB_TYPE}}</span></div>
+      <div class="priv-hero-pill">💻 Work Mode: <span>{{WORK_MODE}}</span></div>
+    </div>
+  </div>
+
+  <!-- QUICK INFO GRID -->
+  <div class="priv-info-grid">
+    <div class="priv-info-card">
+      <div class="priv-info-label">Experience Required</div>
+      <div class="priv-info-value">{{EXPERIENCE}}</div>
+    </div>
+    <div class="priv-info-card">
+      <div class="priv-info-label">Salary / Package</div>
+      <div class="priv-info-value">{{SALARY}}</div>
+    </div>
+    <div class="priv-info-card">
+      <div class="priv-info-label">Work Mode</div>
+      <div class="priv-info-value">{{WORK_MODE}}</div>
+    </div>
+    <div class="priv-info-card">
+      <div class="priv-info-label">Openings</div>
+      <div class="priv-info-value">{{OPENINGS}}</div>
+    </div>
+  </div>
+
+  <!-- JOB OVERVIEW / DESCRIPTION -->
+  <div class="priv-card">
+    <h2 class="priv-card-head">Job Overview</h2>
+    <div class="priv-card-body">
+      {{JOB_DESCRIPTION}}
+    </div>
+  </div>
+
+  <!-- JOB DETAILS TABLE -->
+  <div class="priv-card">
+    <h2 class="priv-card-head teal-head">Key Job Details</h2>
+    <div class="priv-card-body" style="padding: 12px 0;">
+      <table class="priv-details-table">
+        <tr class="detail-row"><td>Company Name</td><td>{{COMPANY_NAME}}</td></tr>
+        <tr class="detail-row"><td>Job Role</td><td>{{POST_NAME}}</td></tr>
+        <tr class="detail-row"><td>Experience</td><td>{{EXPERIENCE}}</td></tr>
+        <tr class="detail-row"><td>Salary Range</td><td>{{SALARY}}</td></tr>
+        <tr class="detail-row"><td>Job Type</td><td>{{JOB_TYPE}}</td></tr>
+        <tr class="detail-row"><td>Work Mode</td><td>{{WORK_MODE}}</td></tr>
+        <tr class="detail-row"><td>Openings</td><td>{{OPENINGS}}</td></tr>
+        <tr class="detail-row"><td>Job Location</td><td>{{JOB_LOCATION}}</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- RESPONSIBILITIES -->
+  <div class="priv-card resp-section">
+    <h2 class="priv-card-head">Key Responsibilities</h2>
+    <div class="priv-card-body">
+      {{RESPONSIBILITIES_LIST}}
+    </div>
+  </div>
+
+  <!-- REQUIREMENTS -->
+  <div class="priv-card req-section">
+    <h2 class="priv-card-head teal-head">Requirements & Qualifications</h2>
+    <div class="priv-card-body">
+      {{REQUIREMENTS_LIST}}
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="priv-card skills-section">
+    <h2 class="priv-card-head slate-head">Required Skills</h2>
+    <div class="priv-card-body">
+      {{SKILLS_LIST}}
+    </div>
+  </div>
+
+  <!-- ABOUT COMPANY -->
+  <div class="priv-card" style="border-top: 4px solid var(--indigo-600);">
+    <h2 class="priv-card-head slate-head">About {{COMPANY_NAME}}</h2>
+    <div class="priv-card-body">
+      <p>{{ABOUT_COMPANY}}</p>
+    </div>
+  </div>
+
+  <!-- SECURITY WARNING -->
+  <div class="priv-warning-card">
+    <strong>⚠️ Safety Advisory for Candidates</strong>
+    <ul>
+      <li>This is a private corporate career listing collected from official channels.</li>
+      <li>We do not charge any money for job alerts, scheduling, or application processes.</li>
+      <li>If a recruiter demands any payment or "security deposit" in exchange for a job offer, it is a scam.</li>
+      <li>Verify details on the official company portal before sharing sensitive personal details.</li>
+    </ul>
+  </div>
+
+  <!-- APPLY CTA -->
+  <div class="priv-apply-block">
+    <a href="{{APPLY_ONLINE_LINK}}" id="applyButton" target="_blank" class="priv-btn-apply" style="margin-bottom: 15px;">
+      🚀 Apply Now via Official Portal
+    </a>
+    
+    <!-- SHARE BUTTONS -->
+    <div style="margin-top: 15px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+      <a href="https://api.whatsapp.com/send?text=Check%20out%20this%20job:%20{{JOB_TITLE}}%20at%20https://jobscheck.in" target="_blank" style="background: #25D366; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+        💬 Share on WhatsApp
+      </a>
+      <a href="https://t.me/share/url?url=https://jobscheck.in&text={{JOB_TITLE}}" target="_blank" style="background: #0088cc; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+        ✈️ Share on Telegram
+      </a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="priv-card" style="margin-top: 28px;">
+    <h2 class="priv-card-head">Frequently Asked Questions</h2>
+    <div class="priv-card-body" style="padding: 16px 24px;">
+      {{FAQ_CONTENT}}
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="priv-disclaimer">
+    <strong>Disclaimer:</strong> This job post is prepared by collecting data from the official career page of <strong>{{COMPANY_NAME}}</strong>. We are not direct recruiters or representatives. Candidates should carefully review the requirements and policies on the company’s portal before initiating an application.
+    {{GULF_DISCLAIMER_HTML}}
+  </div>
+
+  <!-- Schema injection -->
+  {{FAQ_SCHEMA}}
+  {{JOBPOSTING_SCHEMA}}
+</div>
+
+<script>
+  // Clean up 'Not Mentioned' fields and redundant 'Type: Private' automatically based on values
+  document.querySelectorAll('.detail-row').forEach(row => {
+    const cells = row.querySelectorAll('td');
+    if (cells.length === 2) {
+      const val = cells[1].textContent.trim().toLowerCase();
+      if (val === 'private' || val === 'private jobs' || val === 'private job' || val.includes('not mentioned') || val === 'n/a' || val === 'not specified' || val === 'null' || val === '') {
+        row.style.display = 'none';
+      }
+    }
+  });
+
+  document.querySelectorAll('.priv-hero-pill').forEach(pill => {
+    const span = pill.querySelector('span');
+    if (span) {
+      const val = span.textContent.trim().toLowerCase();
+      if (val === 'private' || val === 'private jobs' || val === 'private job' || val.includes('not mentioned') || val === 'n/a' || val === 'not specified' || val === 'null' || val === '') {
+        pill.style.display = 'none';
+      }
+    }
+  });
+
+  document.querySelectorAll('.priv-info-card').forEach(card => {
+    const valEl = card.querySelector('.priv-info-value');
+    if (valEl) {
+      const val = valEl.textContent.trim().toLowerCase();
+      if (val === 'private' || val === 'private jobs' || val === 'private job' || val.includes('not mentioned') || val === 'n/a' || val === 'not specified' || val === 'null' || val === '') {
+        card.style.display = 'none';
+      }
+    }
+  });
+
+  // Additional logic for hbadge
+  document.querySelectorAll('.hbadge span').forEach(el => {
+    if (el.textContent.trim() === 'Not Mentioned') {
+      const hbadge = el.closest('.hbadge');
+      if (hbadge) hbadge.style.display = 'none';
+    }
+  });
+
+  // Hide the FAQ container if FAQ_CONTENT is blank/empty
+  const faqCard = document.querySelector('.priv-faq-item');
+  if (!faqCard) {
+    // If FAQ_CONTENT didn't output any item, hide the parent FAQ card
+    const faqContainer = document.querySelectorAll('.priv-card');
+    faqContainer.forEach(card => {
+      if (card.innerText.includes('Frequently Asked Questions') && card.querySelectorAll('.priv-faq-item').length === 0) {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Handle broken/missing apply button
+  const applyBtn = document.getElementById('applyButton');
+  if (applyBtn) {
+    const href = applyBtn.getAttribute('href');
+    if (!href || href.includes('Not%20Mentioned') || href === '#' || href === '') {
+      applyBtn.style.display = 'none';
+    }
+  }
+
+  // ── Company Logo Injection ─────────────────────────────────────────────────
+  var companyLogoUrl = '{{COMPANY_LOGO_URL}}';
+  var companyLogoAlt = '{{COMPANY_NAME}}';
+  var logoWrap = document.getElementById('logoWrap');
+  if (logoWrap && companyLogoUrl && companyLogoUrl !== '' && companyLogoUrl !== 'Not Mentioned' && !companyLogoUrl.includes('{{')) {
+    logoWrap.innerHTML = '<img src="' + companyLogoUrl + '" alt="' + companyLogoAlt + ' logo" '
+      + 'style="width:64px;height:64px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;" '
+      + 'onerror="this.parentElement.innerHTML=\'<span class=priv-logo-placeholder>💼</span>\'"/>';
+  }
+
+  // ── Countdown Timer Logic ──────────────────────────────────────────────────
+  const lastDateStr = '{{LAST_DATE}}';
+  if (lastDateStr && lastDateStr !== 'Not Mentioned' && !lastDateStr.includes('{{')) {
+    const targetDate = new Date(lastDateStr).getTime();
+    if (!isNaN(targetDate)) {
+      document.getElementById('countdown-timer').style.display = 'block';
+      const timerInterval = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+        
+        if (distance < 0) {
+          clearInterval(timerInterval);
+          document.getElementById('timer-display').innerHTML = "EXPIRED";
+          return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        
+        document.getElementById('timer-display').innerHTML = days + "d : " + hours + "h : " + minutes + "m";
+      }, 1000);
+    }
+  }
+</script>

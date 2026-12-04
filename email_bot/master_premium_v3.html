@@ -1,0 +1,416 @@
+<title>{{JOB_TITLE}} | jobchecks.in</title>
+<meta name='description' content='{{JOB_SUMMARY}}'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<meta property='og:title' content='{{JOB_TITLE}} | jobchecks.in'>
+<meta property='og:description' content='{{JOB_SUMMARY}}'>
+<link rel='canonical' href='{{CANONICAL_URL}}'>
+
+<style>
+  :root {
+    --red: #cc0000;
+    --navy: #0a1a5c;
+    --blue: #0056b3;
+    --green: #1a7a3c;
+    --orange: #e67e00;
+    --light: #f4f7fb;
+    --white: #ffffff;
+    --border: #dde3ef;
+    --text: #1a1a2e;
+    --muted: #555e7a;
+    --tag-bg: #eef3ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--light); color: var(--text); font-size: 15px; line-height: 1.7; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 18px 14px 40px; }
+
+  /* ── HERO ── */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #1a3a8c 100%); color: #fff; padding: 28px 24px 22px; border-radius: 12px; margin-bottom: 20px; text-align: center; box-shadow: 0 10px 30px rgba(10, 26, 92, 0.15); }
+  .hero .org-tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #d4e4ff; font-size: 12px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+  .hero h1 { font-size: 24px; font-weight: 800; color: #fff !important; line-height: 1.3; margin-bottom: 8px; }
+  .hero h2 { font-size: 15px; font-weight: 400; color: #b8d0f8 !important; margin-bottom: 16px; }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+  .hbadge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #e8f0ff; padding: 5px 14px; border-radius: 20px; font-size: 12.5px; }
+  .hbadge span { color: #7eb8ff; font-weight: 600; }
+
+  /* ── ALERT STRIP ── */
+  .alert-strip { background: #fff8e1; border-left: 4px solid var(--orange); border-radius: 0 8px 8px 0; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; color: #5a3e00; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+  .alert-strip b { color: #854d0e; }
+  .alert-strip .last-date { color: #c53030; font-weight: 800; font-size: 15px; }
+
+  /* ── SUMMARY BOX ── */
+  .summary-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 25px; font-size: 14.5px; line-height: 1.8; color: #2a2a3e; border-left: 5px solid var(--blue); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+  .summary-box ul { margin-left: 20px; list-style-type: disc; }
+  .summary-box li { margin-bottom: 8px; }
+
+  /* ── SECTION CARD ── */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+  .card h2.card-head { background: var(--navy); color: #fff; padding: 12px 18px; font-size: 15.5px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; margin: 0; border: none; }
+  .card h2.card-head::before { content: ''; display: inline-block; width: 4px; height: 18px; background: #5a9fff; border-radius: 2px; }
+  .card-body { padding: 20px; }
+
+  /* ── DATES GRID ── */
+  .dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .date-box { border: 1px solid var(--border); border-radius: 8px; padding: 12px 10px; text-align: center; transition: 0.2s; }
+  .date-box.apply { border-bottom: 3px solid var(--blue); background: #f0f6ff; }
+  .date-box.last { border-bottom: 3px solid var(--red); background: #fff5f5; }
+  .date-box.fee { border-bottom: 3px solid var(--orange); background: #fffbf0; }
+  .date-box.admit { border-bottom: 3px solid var(--green); background: #f0fff5; }
+  .date-box.exam { border-bottom: 3px solid #6c757d; background: #f9f9f9; }
+  .date-box.result { border-bottom: 3px solid #7b2ff7; background: #f8f0ff; }
+  .date-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 6px; }
+  .date-val { font-size: 14px; font-weight: 700; color: var(--navy); }
+
+  /* ── TABLES ── */
+  .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .vac-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0 !important; }
+  .vac-table thead tr { background: #16297a; color: #fff; }
+  .vac-table th { padding: 12px 15px; text-align: left; font-weight: 700; font-size: 13px; }
+  .vac-table td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+  .vac-table tbody tr:nth-child(even) { background: #f8faff; }
+  .vac-table tr.total-row { background: #fff3cd; font-weight: 800; color: var(--navy); }
+
+  /* ── AGE GRID ── */
+  .age-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .age-box { background: var(--tag-bg); border: 1px solid #c5d8ff; border-radius: 8px; padding: 14px; text-align: center; }
+  .age-box .alabel { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 6px; }
+  .age-box .aval { font-size: 18px; font-weight: 800; color: var(--navy); }
+
+  /* ── SALARY ── */
+  .salary-highlight { background: linear-gradient(135deg, #e8f5e9, #f0fff4); border: 1px solid #a5d6a7; border-radius: 10px; padding: 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 16px; border-left: 5px solid var(--green); }
+  .salary-icon { font-size: 36px; }
+  .salary-amount { font-size: 26px; font-weight: 800; color: var(--green); line-height: 1; }
+  .salary-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .salary-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .salary-pill { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: 13px; color: var(--navy); font-weight: 600; }
+
+  /* ── LINKS GRID ── */
+  .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .link-btn { display: flex; align-items: center; justify-content: space-between; background: #f4f7ff; border: 1px solid #c5d8ff; border-radius: 8px; padding: 12px 15px; text-decoration: none; color: var(--navy); font-size: 14px; font-weight: 700; transition: 0.2s; }
+  .link-btn:hover { background: #e0ecff; border-color: var(--blue); }
+  .link-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .link-btn.active:hover { background: #0047a0; }
+
+  /* ── CTA BUTTONS ── */
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 25px 0; }
+  .cta-apply { background: var(--blue); color: #fff; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  .cta-notify { background: #25d366; color: #fff; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  .cta-tg { background: #0088cc; color: #fff; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+
+  /* ── PREPARATION ── */
+  .prep-box { background: #fffbf0; border: 1px solid #fde68a; border-radius: 12px; padding: 25px; margin-top: 30px; }
+  .prep-title { font-size: 18px; font-weight: 800; color: #7c5900; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+  .prep-title::before { content: '🎯'; }
+  .prep-text { font-size: 14.5px; color: #4a3800; line-height: 1.8; }
+  .prep-text h3 { font-size: 17px; margin: 20px 0 10px 0; color: #854d0e; }
+
+  /* ── FAQ ── */
+  .faq-item { border-bottom: 1px solid var(--border); padding: 15px 0; }
+  .faq-q { font-size: 15px; font-weight: 800; color: var(--red); margin-bottom: 6px; display: flex; gap: 8px; }
+  .faq-q::before { content: 'Q.'; color: var(--navy); }
+  .faq-a { font-size: 14.5px; color: #333; padding-left: 26px; line-height: 1.7; }
+
+  /* ── UTILITIES ── */
+  .hidden { display: none !important; }
+  .card-body ul, .card-body ol { margin-left: 20px; list-style-type: inherit; }
+  .card-body li { margin-bottom: 8px; }
+  .card-body h3 { font-size: 17px; margin: 15px 0 10px 0; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+
+  .disclaimer { background: #f8f9fa; border-top: 3px solid var(--navy); border-radius: 0 0 10px 10px; padding: 20px; font-size: 12.5px; line-height: 1.8; color: #555; margin-top: 40px; }
+  .disclaimer strong { color: var(--navy); }
+
+  @media (max-width: 640px) {
+    .dates-grid { grid-template-columns: repeat(2, 1fr); }
+    .age-grid { grid-template-columns: 1fr 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 19px; }
+    .salary-amount { font-size: 20px; }
+    .cta-apply, .cta-tg, .cta-notify { width: 100%; justify-content: center; }
+  }
+</style>
+
+<div class='wrap'>
+    <!-- HERO -->
+    <div class='hero'>
+        <!-- Company Logo -->
+        <div class="priv-logo-wrap" id="logoWrap" style="margin: 0 auto 16px; width: 80px; height: 80px; border-radius: 16px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; backdrop-filter: blur(8px); box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+          <span class="priv-logo-placeholder" id="logoPlaceholder" style="font-family: 'Segoe UI', Arial, sans-serif; font-size: 28px; font-weight: 800; color: #a5b4fc;">🏛️</span>
+        </div>
+        <div class='org-tag'>{{ORGANIZATION_BOARD}} | {{RECRUITMENT_YEAR}}</div>
+        <h1>{{JOB_TITLE}}</h1>
+        <h2>{{RECRUITMENT_NAME}}</h2>
+        <div class='hero-badges'>
+            <span class='hbadge'>Total Posts: <span>{{TOTAL_POST}}</span></span>
+            <span class='hbadge'>Category: <span>{{JOB_CATEGORY}}</span></span>
+            <span class='hbadge'>Job Type: <span>{{JOB_TYPE}}</span></span>
+            <span class='hbadge'>Location: <span>{{JOB_LOCATION}}</span></span>
+        </div>
+    </div>
+
+    <!-- ALERT -->
+    <div class='alert-strip'>
+        ⚡ <b>Last Date to Apply:</b> <span class="last-date">{{LAST_DATE}}</span> &nbsp;|&nbsp; <b>Advt No:</b> {{ADVERTISEMENT_NO}} &nbsp;|&nbsp; <b>Apply Mode:</b> {{APPLICATION_MODE}}
+    </div>
+
+    <!-- SUMMARY -->
+    <div class='summary-box'>{{JOB_SUMMARY}}</div>
+
+    <!-- IMPORTANT DATES -->
+    <div class='card'>
+        <h2 class='card-head'>Important Dates</h2>
+        <div class='card-body'>
+            <div class='dates-grid'>
+                <div class='date-box apply'>
+                    <div class='date-label'>Apply Start</div>
+                    <div class='date-val'>{{APPLY_START_DATE}}</div>
+                </div>
+                <div class='date-box last'>
+                    <div class='date-label'>Last Date</div>
+                    <div class='date-val'>{{LAST_DATE}}</div>
+                </div>
+                <div class='date-box fee'>
+                    <div class='date-label'>Fee Last Date</div>
+                    <div class='date-val'>{{FEE_PAYMENT_LAST_DATE}}</div>
+                </div>
+                <div class='date-box admit'>
+                    <div class='date-label'>Admit Card</div>
+                    <div class='date-val'>{{ADMIT_CARD_RELEASE_DATE}}</div>
+                </div>
+                <div class='date-box exam'>
+                    <div class='date-label'>Exam Date</div>
+                    <div class='date-val'>{{EXAM_DATE}}</div>
+                </div>
+                <div class='date-box result'>
+                    <div class='date-label'>Result</div>
+                    <div class='date-val'>{{RESULT_DATE}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class='cta-row'>
+        <a href='{{APPLY_ONLINE_LINK}}' target='_blank' class='cta-apply'>📄 Apply Online Now</a>
+        <a href='https://jobchecks.in/whatsapp' target='_blank' class='cta-notify'>💬 WhatsApp</a>
+        <a href='https://jobchecks.in/telegram' target='_blank' class='cta-tg'>✈️ Telegram</a>
+    </div>
+
+    <!-- SALARY HIGHLIGHT -->
+    <div class='card'>
+        <h2 class='card-head'>Salary & Pay Scale</h2>
+        <div class='card-body'>
+            <div class='salary-highlight'>
+                <div class='salary-icon'>💰</div>
+                <div style='flex:1;'>
+                    <div class='salary-amount'>{{SALARY_MIN}}</div>
+                    <div class='salary-label'>Starting Salary per Month</div>
+                    <div class='salary-meta'>
+                        <span class='salary-pill'>Pay Scale: {{PAY_SCALE}}</span>
+                        <span class='salary-pill'>Pay Level: {{PAY_LEVEL}}</span>
+                        <span class='salary-pill'>Grade Pay: {{GRADE_PAY}}</span>
+                    </div>
+                </div>
+            </div>
+            <div style='background:#f9f9f9; padding:12px; border-radius:8px; font-size:14px; border-left:3px solid #6c757d;'>
+                <b>Allowances:</b> {{OTHER_ALLOWANCES}}
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCUMENTS REQUIRED -->
+    <div class='card'>
+        <h2 class='card-head'>Documents Required for Application</h2>
+        <div class='card-body'>
+            {{DOCUMENTS_REQUIRED}}
+        </div>
+    </div>
+
+    <!-- ELIGIBILITY -->
+    <div class='card'>
+        <h2 class='card-head'>Educational Qualification</h2>
+        <div class='card-body'>
+            {{EDUCATIONAL_QUALIFICATION}}
+        </div>
+    </div>
+
+    <!-- VACANCY BREAKDOWN -->
+    <div class='card'>
+        <h2 class='card-head'>Vacancy Details – Post Wise</h2>
+        <div class='card-body' style='padding:0;' class="table-responsive">
+            {{CATEGORY_WISE_VACANCY_DETAILS}}
+        </div>
+    </div>
+
+    <!-- APPLICATION FEE -->
+    <div class='card'>
+        <h2 class='card-head'>Application Fee</h2>
+        <div class='card-body' style='padding:0;overflow-x:auto;'>
+            <table class='fee-table vac-table'>
+                <thead><tr><th>Category</th><th>Fee Amount</th></tr></thead>
+                <tbody>
+                    <tr><td>General / OBC / EWS</td><td class='fee-amount'>{{GENERAL_FEE}}</td></tr>
+                    <tr><td>SC / ST</td><td class='fee-amount'>{{SC_FEE}}</td></tr>
+                    <tr><td>PH / PWD</td><td class='fee-amount'>{{PH_PWD_FEE}}</td></tr>
+                    <tr><td>Female</td><td class='fee-amount'>{{FEMALE_FEE}}</td></tr>
+                    <tr><td>Ex-Servicemen</td><td class='fee-amount'>{{EX_SERVICEMEN_FEE}}</td></tr>
+                    <tr class="total-row"><td>Payment Mode</td><td><strong>{{PAYMENT_MODE}}</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- AGE LIMIT -->
+    <div class='card'>
+        <h2 class='card-head'>Age Limit</h2>
+        <div class='card-body'>
+            <div class='age-grid'>
+                <div class='age-box'>
+                    <div class='alabel'>Minimum Age</div>
+                    <div class='aval'>{{MINIMUM_AGE}}</div>
+                </div>
+                <div class='age-box'>
+                    <div class='alabel'>Maximum Age</div>
+                    <div class='aval'>{{MAXIMUM_AGE}}</div>
+                </div>
+                <div class='age-box'>
+                    <div class='alabel'>Age Cutoff Date</div>
+                    <div class='aval' style='font-size:14px;'>{{AGE_AS_ON_DATE}}</div>
+                </div>
+            </div>
+            <div style='margin-top:14px;background:#f0f6ff;border-radius:8px;padding:12px 16px;font-size:14px;'>
+                <b>Age Relaxation:</b> {{AGE_RELAXATION}}
+            </div>
+        </div>
+    </div>
+
+    <!-- SELECTION PROCESS -->
+    <div class='card'>
+        <h2 class='card-head'>Selection & Exam Process</h2>
+        <div class='card-body'>
+            {{MODE_OF_SELECTION}}
+            <div style="margin-top:20px;">{{EXAM_PATTERN}}</div>
+        </div>
+    </div>
+
+    <!-- HOW TO APPLY -->
+    <div class='card'>
+        <h2 class='card-head'>How to Apply – Step by Step</h2>
+        <div class='card-body'>
+            {{HOW_TO_APPLY}}
+        </div>
+    </div>
+
+    <!-- IMPORTANT LINKS -->
+    <div class='card'>
+        <h2 class='card-head'>Important Links</h2>
+        <div class='card-body'>
+            <div class='links-grid'>
+                <a href='{{APPLY_ONLINE_LINK}}' target='_blank' class='link-btn active'>
+                    <span class='lbl'>📄 Apply Online</span><span class='arrow'>→</span>
+                </a>
+                <a href='{{NOTIFICATION_PDF}}' target='_blank' class='link-btn active'>
+                    <span class='lbl'>📜 Official Notification PDF</span><span class='arrow'>→</span>
+                </a>
+                <a href='{{OFFICIAL_WEBSITE}}' target='_blank' class='link-btn'>
+                    <span class='lbl'>🌐 Official Website</span><span class='arrow'>→</span>
+                </a>
+                <a href='{{RESULT_LINK}}' target='_blank' class='link-btn inactive'>
+                    <span class='lbl'>🏆 Result</span><span class='arrow'>Coming Soon</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {{GULF_DISCLAIMER_HTML}}
+
+    <!-- FAQ -->
+    <div class='card'>
+        <h2 class='card-head'>Frequently Asked Questions</h2>
+        <div class='card-body'>
+            {{FAQ_CONTENT}}
+        </div>
+    </div>
+
+    <!-- PREPARATION INSIGHT -->
+    <div class='prep-box'>
+        <div class='prep-title'>Preparation Strategy</div>
+        <div class='prep-text'>{{PREPARATION_INSIGHT}}</div>
+    </div>
+
+    <!-- DISCLAIMER -->
+    <div class='disclaimer'>
+        <strong>Disclaimer:</strong> jobchecks.in is not affiliated with any Government organization or official recruitment authority.<br>
+        All information is compiled from official notifications for informational purposes only. Applicants must verify all details from the official notification PDF and official website before applying. We are not responsible for any error or inconvenience caused.
+    </div>
+
+</div>
+
+<script>
+    // 1. Table styling cleanup for AI-generated tables
+    document.querySelectorAll('.card-body table').forEach(tbl => {
+        tbl.classList.add('vac-table');
+    });
+
+    // 2a. For always-visible buttons (Result, Admit Card, Answer Key, Syllabus):
+    //     If their specific link is missing, make them unclickable instead of redirecting.
+    document.querySelectorAll('a.jc-always-btn').forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const isBad = !href || href.includes('null') || href.includes('Not%20Mentioned') ||
+                      href === '#' || href === '' || href.includes('javascript:void(0)') ||
+                      href.includes('{{');
+        if (isBad) {
+            link.removeAttribute('href');
+            link.removeAttribute('target');
+            link.style.opacity = '0.6';
+            link.style.cursor = 'not-allowed';
+            link.classList.remove('active');
+            var arr = link.querySelector('.arrow');
+            if (arr) arr.style.display = 'none';
+        }
+    });
+
+    // 2b. Hide broken or missing buttons/links
+    document.querySelectorAll('a.link-btn, a.cta-apply, a.cta-notify, a.cta-tg').forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || href.includes('null') || href.includes('Not%20Mentioned') || href === '#' || href === '') {
+            link.style.display = 'none';
+        }
+    });
+
+    // 3. Smart 'Not Mentioned' Cleaner
+    document.querySelectorAll('.date-val, .age-box .aval, td, li, p, .summary-box, .org-tag, h2').forEach(el => {
+        const text = el.textContent.trim();
+        // Updated: Never hide 'To Be Announced' or '---'
+        if (text === 'Not Mentioned' || text === 'null' || text === 'null Yrs') {
+            // Hide parent if it's a grid item (but NOT if it says TBA)
+            const dateBox = el.closest('.date-box');
+            const ageBox = el.closest('.age-box');
+            
+            if (dateBox) dateBox.style.display = 'none';
+            if (ageBox) ageBox.style.display = 'none';
+            
+            // Hide section card if body is empty or null
+            const card = el.closest('.card');
+            if (card && el.classList.contains('card-body')) {
+                card.style.display = 'none';
+            }
+            
+            // Hide summary box or prep box if empty
+            if (el.classList.contains('summary-box') || el.closest('.prep-box')) {
+                el.style.display = 'none';
+            }
+        }
+    });
+
+    // ── Company Logo Injection ─────────────────────────────────────────────────
+    var companyLogoUrl = '{{COMPANY_LOGO_URL}}';
+    var companyLogoAlt = '{{ORGANIZATION_BOARD}}';
+    var logoWrap = document.getElementById('logoWrap');
+    if (logoWrap && companyLogoUrl && companyLogoUrl !== '' && companyLogoUrl !== 'Not Mentioned' && !companyLogoUrl.includes('{{')) {
+      logoWrap.innerHTML = '<img src="' + companyLogoUrl + '" alt="' + companyLogoAlt + ' logo" '
+        + 'style="width:64px;height:64px;object-fit:contain;border-radius:10px;background:#fff;padding:6px;" '
+        + 'onerror="this.parentElement.innerHTML=\'<span class=priv-logo-placeholder>🏛️</span>\'"/>';
+    }
+</script>
+
+{{FAQ_SCHEMA}}
+{{JOBPOSTING_SCHEMA}}

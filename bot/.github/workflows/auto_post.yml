@@ -1,0 +1,304 @@
+# ══════════════════════════════════════════════════════════════════
+# JobsCheck Auto-Poster — GitHub Actions Workflow
+# ══════════════════════════════════════════════════════════════════
+# Mon-Fri : 3 runs/day  → 3:00 AM, 12:00 PM, 9:00 PM (IST)
+# Sat-Sun : 4 runs/day  → 4:00 AM, 12:00 PM, 6:00 PM, 10:00 PM (IST)
+#
+# Priority (har run mein):
+#   1️⃣  Government Jobs (pehle — mode=all)
+#   2️⃣  Gulf / Private / Career (baad mein — time ke hisaab se)
+#
+# IST = UTC + 5:30
+# ══════════════════════════════════════════════════════════════════
+
+name: 🤖 JobsCheck Auto-Poster
+
+on:
+  # ── Mon-Fri Schedule (3 runs/day) ──────────────────────────────
+  # IST → UTC: subtract 5h 30m
+  schedule:
+    - cron: '30 21 * * 0-4'   # 3:00 AM IST Mon-Fri  (Sun-Thu 21:30 UTC)
+    - cron: '30 6 * * 1-5'    # 12:00 PM IST Mon-Fri (Mon-Fri 06:30 UTC)
+    - cron: '30 15 * * 1-5'   # 9:00 PM IST Mon-Fri  (Mon-Fri 15:30 UTC)
+
+  # ── Sat-Sun Schedule (4 runs/day) ──────────────────────────────
+    - cron: '30 22 * * 5-6'   # 4:00 AM IST Sat-Sun  (Fri-Sat 22:30 UTC)
+    - cron: '30 6 * * 0,6'    # 12:00 PM IST Sat-Sun (Sat-Sun 06:30 UTC)
+    - cron: '30 12 * * 0,6'   # 6:00 PM IST Sat-Sun  (Sat-Sun 12:30 UTC)
+    - cron: '30 16 * * 0,6'   # 10:00 PM IST Sat-Sun (Sat-Sun 16:30 UTC)
+
+  # ── Manual Run ─────────────────────────────────────────────────
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mode: all (govt) / private / gulf / career'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - private
+          - gulf
+          - career
+      source:
+        description: 'Source (gulf/private mode ke liye)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - linkedin_gulf
+          - linkedin
+          - careers
+      limit:
+        description: 'Max jobs to post'
+        required: false
+        default: '3'
+
+jobs:
+  post-jobs:
+    name: 🚀 Post Jobs Automatically
+    runs-on: ubuntu-latest
+    timeout-minutes: 50   # 2 modes run sequentially — thoda zyada time
+
+    steps:
+
+      # ── Step 0: Minutes Budget Check ───────────────────────────
+      # Agar is mahine ke 2000 min khatam ho gaye hain to baaki
+      # saare steps automatically skip ho jaayenge.
+      # Setup: GitHub -> Settings -> Secrets -> New secret
+      #        Name: GH_PAT
+      #        Value: github.com/settings/tokens -> Generate new token
+      #               (classic) -> scope: 'read:user' only -> Copy
+      - name: 💰 Check Minutes Budget
+        id: budget
+        run: |
+          # GitHub billing API se remaining minutes fetch karo
+          BILLING=$(curl -sf \
+            -H "Authorization: Bearer ${{ secrets.GH_PAT }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/users/DevOpsLearrnn/settings/billing/actions" \
+            || echo '{}')
+
+          USED=$(echo "$BILLING" | python3 -c \
+            "import sys,json; d=json.load(sys.stdin); print(int(d.get('total_minutes_used', 0)))" \
+            2>/dev/null || echo "0")
+          INCLUDED=$(echo "$BILLING" | python3 -c \
+            "import sys,json; d=json.load(sys.stdin); print(int(d.get('included_minutes', 2000)))" \
+            2>/dev/null || echo "2000")
+          REMAINING=$((INCLUDED - USED))
+
+          echo "=== GitHub Actions Minutes Budget ==="
+          echo "Used     : ${USED} min"
+          echo "Included : ${INCLUDED} min"
+          echo "Remaining: ${REMAINING} min"
+          echo "====================================="
+
+          # 100 min se kam bache hain to skip karo
+          # (ek normal run ~45 min leta hai — safety buffer rakhna zaroori)
+          if [ "$REMAINING" -lt "100" ]; then
+            echo "SKIP: Only ${REMAINING} min left this month."
+            echo "Runs will auto-resume when quota resets on the 1st."
+            echo "ok=false" >> $GITHUB_OUTPUT
+          else
+            echo "OK: ${REMAINING} min remaining — proceeding."
+            echo "ok=true" >> $GITHUB_OUTPUT
+          fi
+
+      # ── Step 1: Code download ───────────────────────────────────
+      - name: 📥 Checkout Repository
+        if: steps.budget.outputs.ok == 'true'
+        uses: actions/checkout@v4
+
+      # ── Step 2: Python setup ────────────────────────────────────
+      - name: 🐍 Setup Python 3.11
+        if: steps.budget.outputs.ok == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      # ── Step 3: Dependencies ────────────────────────────────────
+      - name: 📦 Install Dependencies
+        if: steps.budget.outputs.ok == 'true'
+        run: |
+          pip install -r requirements.txt
+          pip install lxml requests beautifulsoup4 pillow python-dotenv
+
+      # ── Step 4: Environment Variables ───────────────────────────
+      - name: 🔐 Setup Environment
+        if: steps.budget.outputs.ok == 'true'
+        run: |
+          echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" >> .env
+          echo "WP_URL=${{ secrets.WP_URL }}" >> .env
+          echo "WP_USERNAME=${{ secrets.WP_USERNAME }}" >> .env
+          echo "WP_APP_PASSWORD=${{ secrets.WP_APP_PASSWORD }}" >> .env
+          # Write FB token to .env for social_publisher
+          echo "FB_ACCESS_TOKEN=${{ secrets.FB_ACCESS_TOKEN }}" >> .env
+
+          # Write YouTube OAuth files from GitHub Secrets
+          if [ -n "${{ secrets.YOUTUBE_TOKEN_JSON }}" ]; then
+            echo '${{ secrets.YOUTUBE_TOKEN_JSON }}' > bot/token.json
+            echo "[SETUP] ✅ token.json written from secret"
+          else
+            echo "[SETUP] ⚠️  YOUTUBE_TOKEN_JSON secret is empty — using committed token.json"
+          fi
+
+          if [ -n "${{ secrets.YOUTUBE_CLIENT_SECRET }}" ]; then
+            echo '${{ secrets.YOUTUBE_CLIENT_SECRET }}' > bot/client_secret.json
+            echo "[SETUP] ✅ client_secret.json written from secret"
+          else
+            echo "[SETUP] ⚠️  YOUTUBE_CLIENT_SECRET secret is empty — using committed client_secret.json"
+          fi
+
+      # ── Step 5: Health Check — Token Validity ───────────────────
+      - name: 🩺 Health Check — Token Validity
+        if: steps.budget.outputs.ok == 'true'
+        continue-on-error: true
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, sys, datetime
+
+          issues = []
+
+          # ── YouTube Token Check ──────────────────────────────────
+          token_path = "bot/token.json"
+          if os.path.exists(token_path):
+              try:
+                  data = json.load(open(token_path))
+                  expiry_str = data.get("expiry", "")
+                  refresh_token = data.get("refresh_token", "")
+                  if not refresh_token:
+                      issues.append("❌ YOUTUBE: refresh_token missing — manual re-login needed!")
+                  else:
+                      print("✅ YOUTUBE: refresh_token present — token can auto-refresh")
+                  if expiry_str:
+                      try:
+                          # Format: 2026-08-14T08:45:00Z or with microseconds
+                          expiry = datetime.datetime.fromisoformat(expiry_str.replace('Z', '+00:00'))
+                          now = datetime.datetime.now(datetime.timezone.utc)
+                          diff = (expiry - now).total_seconds()
+                          if diff < 300:
+                              print(f"[YOUTUBE] ⚠️  Access token expires in {int(diff)}s — will auto-refresh via refresh_token")
+                          else:
+                              print(f"[YOUTUBE] ✅ Access token valid for {int(diff//60)} min")
+                      except Exception as te:
+                          print(f"[YOUTUBE] ℹ️  Could not parse expiry: {te}")
+              except Exception as e:
+                  issues.append(f"❌ YOUTUBE: token.json parse error — {e}")
+          else:
+              issues.append("❌ YOUTUBE: token.json not found — YouTube upload will fail!")
+
+          # ── Facebook Token Check ──────────────────────────────────
+          fb_token = os.getenv("FB_ACCESS_TOKEN", "")
+          try:
+              if os.path.exists("social_settings.json"):
+                  settings = json.load(open("social_settings.json"))
+                  if settings.get("facebook_access_token"):
+                      fb_token = settings.get("facebook_access_token")
+          except Exception:
+              pass
+
+          if not fb_token or len(fb_token) < 20:
+              print("ℹ️  FACEBOOK: FB_ACCESS_TOKEN not set — FB posting disabled")
+          else:
+              print(f"✅ FACEBOOK: FB_ACCESS_TOKEN set (len={len(fb_token)})")
+
+          # ── Print Issues ──────────────────────────────────────────
+          if issues:
+              print("\n=== ⚠️  HEALTH CHECK WARNINGS ===")
+              for issue in issues:
+                  print(issue)
+              print("Run will continue but social posting may fail.")
+              print("================================\n")
+          else:
+              print("\n✅ All token health checks passed!\n")
+          PYEOF
+        env:
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+
+      # ── Step 6: Visited URLs cache restore ──────────────────────
+      - name: 📋 Restore Visited URLs Cache
+        if: steps.budget.outputs.ok == 'true'
+        uses: actions/cache@v4
+        with:
+          path: visited_urls.txt
+          key: visited-urls-latest
+          restore-keys: |
+            visited-urls-
+
+      # ════════════════════════════════════════════════════════════
+      # PRIORITY 1 — GOVERNMENT JOBS (pehle — har scheduled run mein)
+      # ════════════════════════════════════════════════════════════
+      - name: 🏙️ Government Jobs — Priority 1 (Har Run Mein)
+        if: |
+          steps.budget.outputs.ok == 'true' && (
+            github.event_name == 'schedule' ||
+            (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'all')
+          )
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '3' }}"
+          echo "=== 🏛️ Priority 1: Government Jobs — limit=$LIMIT ==="
+          python run_competitor.py --mode all --limit $LIMIT
+        continue-on-error: true
+
+
+      # ════════════════════════════════════════════════════════════
+      # PRIORITY 2b — PRIVATE JOBS (Diversified — multiple sources)
+      # Runs at: 12PM Mon-Fri | 12PM Sat-Sun
+      # Source=all → LinkedIn + Career Pages (different companies mix)
+      # ════════════════════════════════════════════════════════════
+      - name: 🏢 Private Jobs (Diversified) — Priority 2
+        if: |
+          steps.budget.outputs.ok == 'true' && (
+            (github.event_name == 'schedule' && (
+              contains(github.event.schedule, '30 6 * * 1-5') ||
+              contains(github.event.schedule, '30 6 * * 0,6')
+            )) ||
+            (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'private')
+          )
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          SOURCE="${{ github.event.inputs.source || 'all' }}"
+          LIMIT="${{ github.event.inputs.limit || '3' }}"
+          echo "=== 🏢 Priority 2: Private Jobs (source=$SOURCE, limit=$LIMIT) ==="
+          python run_competitor.py --mode private --source $SOURCE --limit $LIMIT
+        continue-on-error: true
+
+      # ════════════════════════════════════════════════════════════
+      # PRIORITY 2c — COMPANY CAREER JOBS
+      # Runs at: 10PM Sat-Sun only
+      # ════════════════════════════════════════════════════════════
+      - name: 🏢 Company Career Jobs — Priority 2
+        if: |
+          steps.budget.outputs.ok == 'true' && (
+            (github.event_name == 'schedule' && contains(github.event.schedule, '30 16')) ||
+            (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'career')
+          )
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '5' }}"
+          echo "=== 🏢 Priority 2: Company Career Jobs — limit=$LIMIT ==="
+          python run_competitor.py --mode career --limit $LIMIT
+        continue-on-error: true
+
+      # ── Step: Visited URLs cache save ───────────────────────────
+      - name: 💾 Save Visited URLs
+        if: steps.budget.outputs.ok == 'true'
+        uses: actions/cache@v4
+        with:
+          path: visited_urls.txt
+          key: visited-urls-latest

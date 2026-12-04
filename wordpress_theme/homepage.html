@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobsCheck | Premium Job Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- OVERLAY MENU (Option B) -->
+    <div class="nav-overlay" id="navOverlay">
+        <ul class="nav-links">
+            <li><a href="https://jobscheck.in/">Home</a></li>
+            <li><a href="https://jobscheck.in/category/all-india-govt-job/">Govt Jobs</a></li>
+            <li><a href="https://jobscheck.in/category/private-jobs/">Private Jobs</a></li>
+            <li><a href="https://jobscheck.in/category/admit-card/">Admit Cards</a></li>
+            <li><a href="https://jobscheck.in/category/result/">Results</a></li>
+        </ul>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">JobsCheck</a>
+        <button class="menu-trigger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Find Your Next <br><span style="color:var(--primary)">Career Path</span></h1>
+        <p>Premium job updates, verified notifications, and career resources delivered at lightning speed.</p>
+        
+        <div class="search-container">
+            <i class="fa fa-search" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+            <input type="text" class="search-input" placeholder="Search for jobs (e.g. Railway, Banking, UPSC)...">
+        </div>
+    </section>
+
+    <!-- BROWSE CATEGORIES -->
+    <h2 class="section-title">Browse Categories</h2>
+    <div class="cat-grid">
+        <a href="https://jobscheck.in/category/all-india-govt-job/" class="cat-card">
+            <i class="fa fa-landmark"></i>
+            <span>All India Govt Job</span>
+        </a>
+        <a href="https://jobscheck.in/category/private-jobs/" class="cat-card">
+            <i class="fa fa-briefcase"></i>
+            <span>Private Jobs</span>
+        </a>
+        <a href="https://jobscheck.in/category/10th-jobs/" class="cat-card">
+            <i class="fa fa-user-graduate"></i>
+            <span>10th Jobs</span>
+        </a>
+        <a href="https://jobscheck.in/category/12th-jobs/" class="cat-card">
+            <i class="fa fa-school"></i>
+            <span>12th Jobs</span>
+        </a>
+        <a href="https://jobscheck.in/category/graduation-jobs/" class="cat-card">
+            <i class="fa fa-university"></i>
+            <span>Graduation Jobs</span>
+        </a>
+        <a href="https://jobscheck.in/category/railway-jobs/" class="cat-card">
+            <i class="fa fa-train"></i>
+            <span>Railway Jobs</span>
+        </a>
+        <a href="https://jobscheck.in/category/defence-jobs/" class="cat-card">
+            <i class="fa fa-shield-halved"></i>
+            <span>Defence Jobs</span>
+        </a>
+        <a href="https://jobscheck.in/category/fresher-jobs/" class="cat-card">
+            <i class="fa fa-user-plus"></i>
+            <span>Fresher Jobs</span>
+        </a>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navOverlay = document.getElementById('navOverlay');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            navOverlay.classList.toggle('active');
+            
+            // Hamburger Animation
+            const spans = menuBtn.getElementsByTagName('span');
+            if(isMenuOpen) {
+                spans[0].style.transform = 'rotate(45deg) translate(7px, 7px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

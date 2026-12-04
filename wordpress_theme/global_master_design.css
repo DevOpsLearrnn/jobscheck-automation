@@ -1,0 +1,99 @@
+/* 
+    JOBSCHECK.IN - GLOBAL MASTER DESIGN V2 (SIDEBAR EDITION)
+    Paste this in Appearance > Customize > Additional CSS
+*/
+
+/* ── 1. GLOBAL LAYOUT FOR ARCHIVES ── */
+@media (min-width: 1024px) {
+    /* Create Grid only on Categories/Archives, NOT Homepage */
+    body.archive #page, body.category #page {
+        display: grid !important;
+        grid-template-columns: 1fr 320px !important;
+        grid-template-areas: "content sidebar" !important;
+        max-width: 1400px !important;
+        margin: 0 auto !important;
+        gap: 30px !important;
+        padding: 40px 5% !important;
+    }
+
+    body.archive .site-main, body.category .site-main {
+        grid-area: content !important;
+    }
+
+    /* Hide the hub on Homepage */
+    body.home #category-nav-hub { display: none !important; }
+}
+
+/* ── 2. SIDEBAR HUB STYLING ── */
+.glass-nav-sidebar {
+    grid-area: sidebar;
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 25px !important;
+    padding: 25px !important;
+    height: fit-content !important;
+    position: sticky !important;
+    top: 100px !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+.nav-hub-header {
+    color: #3b82f6 !important;
+    font-weight: 800 !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 20px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+    padding-bottom: 10px !important;
+}
+
+.nav-hub-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.nav-item {
+    color: #94a3b8 !important;
+    text-decoration: none !important;
+    background: rgba(255,255,255,0.03) !important;
+    padding: 12px 15px !important;
+    border-radius: 12px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    transition: 0.3s !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.nav-item i { width: 20px; text-align: center; color: rgba(255,255,255,0.4); }
+
+.nav-item:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: #fff !important;
+    transform: translateX(8px) !important;
+}
+
+.nav-item.elite {
+    background: linear-gradient(90deg, #f43f5e, #fb7185) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    box-shadow: 0 5px 15px rgba(244, 63, 94, 0.3) !important;
+}
+
+/* ── 3. MOBILE RESPONSIVENESS ── */
+@media (max-width: 1023px) {
+    /* Hide sidebar on tablet/mobile or move it below if needed */
+    .glass-nav-sidebar {
+        position: static !important;
+        margin-top: 40px !important;
+        width: 100% !important;
+    }
+}
+
+/* Base styling (From V1) */
+body, #page { background:#070b14 !important; color:#fff !important; font-family:'Outfit', sans-serif !important; }
+article.post { background:rgba(255,255,255,0.03) !important; border-radius:15px !important; padding:20px !important; margin-bottom:20px !important; }
+.entry-title a { color:#fff !important; font-weight:700 !important; text-decoration:none !important; }

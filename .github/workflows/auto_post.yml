@@ -1,0 +1,246 @@
+# ══════════════════════════════════════════════════════════════════
+# JobsCheck Auto-Poster — GitHub Actions Workflow
+# Laptop band ho tab bhi automatic job posting — FREE
+# ══════════════════════════════════════════════════════════════════
+
+name: 🤖 JobsCheck Auto-Poster
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+on:
+  # ── Scheduled runs (laptop band ho tab bhi chalta hai) ─────────
+  schedule:
+    # --- WEEKDAYS (Mon - Fri) ---
+    - cron: '30 21 * * 0-4' # 3:00 AM IST (Sun-Thu UTC = Mon-Fri IST)
+    - cron: '30 7 * * 1-5'  # 1:00 PM IST (Mon-Fri)
+    
+    # --- WEEKENDS (Sat & Sun) ---
+    - cron: '30 22 * * 5,6' # 4:00 AM IST (Fri,Sat UTC = Sat,Sun IST)
+    - cron: '30 6 * * 0,6'  # 12:00 PM IST (Sat,Sun)
+    - cron: '30 12 * * 0,6' # 6:00 PM IST (Sat,Sun)
+    - cron: '30 17 * * 0,6' # 11:00 PM IST (Sat,Sun)
+
+  # ── Manual Run — GitHub website/phone se trigger karo ──────────
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '🌍 Mode — Gulf, Private, ya Career?'
+        required: true
+        default: 'gulf'
+        type: choice
+        options:
+          - gulf
+          - private
+          - career
+          - updates
+          - all
+      source:
+        description: '📡 Gulf Source (gulf mode ke liye)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - linkedin_gulf
+          - emigrate
+          - mea
+          - agent
+      limit:
+        description: '📊 Kitni jobs post karni hain? (0 = All)'
+        required: false
+        default: '0'
+        type: choice
+        options:
+          - '0'
+          - '1'
+          - '2'
+          - '3'
+          - '5'
+          - '10'
+
+jobs:
+  post-jobs:
+    name: 🚀 Auto Post Jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 📥 Code Download
+        uses: actions/checkout@v4
+
+      # Installs standard system fonts on Linux to ensure Pillow banner font generation does not fall back to unscalable bitmap fonts
+      - name: 🔤 Install System Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core fonts-liberation
+          fc-cache -f -v
+          echo "[FONTS] ✅ DejaVu + Liberation fonts installed"
+        continue-on-error: true
+
+      - name: 🐍 Python Setup
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 📦 Dependencies Install
+        run: |
+          pip install -r bot/requirements.txt
+
+      - name: 🔐 Environment Setup
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+        run: |
+          echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" > bot/.env
+          echo "WP_URL=${{ secrets.WP_URL }}" >> bot/.env
+          echo "WP_USERNAME=${{ secrets.WP_USERNAME }}" >> bot/.env
+          echo "WP_APP_PASSWORD=${{ secrets.WP_APP_PASSWORD }}" >> bot/.env
+
+          # Only overwrite token.json if secret is non-empty (prevents blank file overwriting committed token)
+          if [ -n "$YOUTUBE_TOKEN_JSON" ]; then
+            echo "$YOUTUBE_TOKEN_JSON" > bot/token.json
+            echo "[SETUP] ✅ token.json written from secret"
+          else
+            echo "[SETUP] ⚠️ YOUTUBE_TOKEN_JSON secret is empty — using committed token.json"
+          fi
+
+          # Only overwrite client_secret.json if secret is non-empty
+          if [ -n "$YOUTUBE_CLIENT_SECRET" ]; then
+            echo "$YOUTUBE_CLIENT_SECRET" > bot/client_secret.json
+            echo "[SETUP] ✅ client_secret.json written from secret"
+          else
+            echo "[SETUP] ⚠️ YOUTUBE_CLIENT_SECRET secret is empty — using committed client_secret.json"
+          fi
+
+          # Ensure youtube_enabled=true in social_settings.json (patch in-place using Python)
+          python3 -c "
+          import json, os
+          f = 'bot/social_settings.json'
+          data = json.load(open(f)) if os.path.exists(f) else {}
+          data['youtube_enabled'] = True
+          json.dump(data, open(f,'w'), indent=2)
+          print('[SETUP] ✅ social_settings.json: youtube_enabled=true confirmed')
+          "
+
+
+
+      - name: 📋 Restore Visited URLs
+        uses: actions/cache@v5
+        with:
+          path: bot/visited_urls.txt
+          key: visited-${{ github.run_number }}
+          restore-keys: visited-
+      # ── Government Jobs ─────
+      - name: 🏛️ Government Jobs Post
+        if: |
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'all')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          cd bot
+          # Priority System: Govt gets 3 posts
+          LIMIT="${{ github.event.inputs.limit }}"
+          if [ -z "$LIMIT" ] || [ "$LIMIT" == "0" ]; then LIMIT=3; fi
+          echo "🏛️ Government Jobs Mode — limit=$LIMIT"
+          python run_competitor.py --mode all --limit $LIMIT
+        continue-on-error: true
+
+      # ── Gulf Jobs (Manual Only — schedule se nahi chalega) ──────
+      - name: 🌍 Gulf Jobs Post
+        if: |
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'gulf')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          cd bot
+          SOURCE="${{ github.event.inputs.source || 'all' }}"
+          LIMIT="${{ github.event.inputs.limit || '0' }}"
+          echo "🌍 Gulf Mode — source=$SOURCE limit=$LIMIT"
+          python run_competitor.py --mode gulf --source $SOURCE --limit $LIMIT
+        continue-on-error: true
+
+      # ── Company Career Jobs ─────
+      - name: 🏢 Company Career Jobs Post
+        if: |
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'career') ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'all')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          cd bot
+          # Priority System: Career gets 2 posts
+          LIMIT="${{ github.event.inputs.limit }}"
+          if [ -z "$LIMIT" ] || [ "$LIMIT" == "0" ]; then LIMIT=2; fi
+          echo "🏢 Company Career Mode — limit=$LIMIT"
+          python run_competitor.py --mode career --limit $LIMIT
+        continue-on-error: true
+
+      # ── Private Jobs ───
+      - name: 🏢 Private Jobs Post
+        if: |
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'private') ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'all')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          cd bot
+          # Priority System: Private gets 2 posts
+          LIMIT="${{ github.event.inputs.limit }}"
+          if [ -z "$LIMIT" ] || [ "$LIMIT" == "0" ]; then LIMIT=2; fi
+          echo "🏢 Private Mode — limit=$LIMIT"
+          python run_competitor.py --mode private --source linkedin --limit $LIMIT
+        continue-on-error: true
+
+      # ── Govt Updates (Admit Card, Results, Answer Key, Syllabus) ───
+      - name: 📝 Govt Updates (Results/Admit Card/Answer Key/Syllabus)
+        if: |
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'updates') ||
+          (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'all')
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          cd bot
+          # Priority System: Updates gets 2 posts
+          LIMIT="${{ github.event.inputs.limit }}"
+          if [ -z "$LIMIT" ] || [ "$LIMIT" == "0" ]; then LIMIT=2; fi
+          echo "📝 Govt Updates Mode — limit=$LIMIT"
+          python run_competitor.py --mode updates --limit $LIMIT
+        continue-on-error: true
+
+      - name: 💾 Save Visited URLs
+        if: always()
+        uses: actions/cache@v5
+        with:
+          path: bot/visited_urls.txt
+          key: visited-${{ github.run_number }}
+
+      - name: 📤 Upload Generated Shorts/GIFs
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: jobscheck-gifs-${{ github.run_number }}
+          path: bot/shorts/
+          retention-days: 3
+
+

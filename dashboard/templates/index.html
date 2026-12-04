@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Master Bot Controller</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="logo-container">
+            <i class="fa-solid fa-robot"></i>
+            <h1>JobsCheck Bots</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <!-- Auto Post Toggle -->
+            <div id="auto-post-wrap" style="display:flex;align-items:center;gap:8px;">
+                <span id="auto-post-label" style="font-size:12px;font-weight:600;color:#94a3b8;">Auto Post</span>
+                <button id="auto-post-btn"
+                    style="position:relative;width:52px;height:28px;border-radius:14px;border:none;cursor:pointer;
+                           background:#1e293b;border:1px solid #334155;transition:all .3s;"
+                    title="Toggle Auto Post">
+                    <span id="auto-post-thumb"
+                        style="position:absolute;top:3px;left:3px;width:20px;height:20px;
+                               border-radius:50%;background:#64748b;transition:all .3s;"></span>
+                </button>
+                <span id="auto-post-status" style="font-size:11px;color:#64748b;font-weight:600;">OFF</span>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span> Online
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════
+         AUTO POST BOT SELECTION PANEL
+         (only visible when Auto Post is ON)
+    ══════════════════════════════════════ -->
+    <div id="auto-bot-selector" style="
+        display: none;
+        background: linear-gradient(135deg, rgba(22,163,74,0.10), rgba(16,185,129,0.06));
+        border-bottom: 1px solid rgba(22,163,74,0.3);
+        padding: 14px 20px;
+        animation: slideDown 0.3s ease;
+    ">
+        <div style="max-width:700px;margin:0 auto;">
+            <div style="font-size:12px;font-weight:700;color:#4ade80;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+                <i class="fa-solid fa-robot"></i> Auto Post — Konse Bots Chalein?
+            </div>
+            <div id="auto-bot-checkboxes" style="display:flex;gap:12px;flex-wrap:wrap;">
+
+                <!-- Email Bot -->
+                <label class="auto-bot-chip" for="chk-email">
+                    <input type="checkbox" id="chk-email" value="email" checked>
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Email</span>
+                </label>
+
+                <!-- Web Scraper (Govt) -->
+                <label class="auto-bot-chip" for="chk-govt">
+                    <input type="checkbox" id="chk-govt" value="govt" checked>
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>Govt Jobs</span>
+                </label>
+
+                <!-- Gulf Jobs -->
+                <label class="auto-bot-chip" for="chk-gulf">
+                    <input type="checkbox" id="chk-gulf" value="gulf" checked>
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <span>Gulf</span>
+                </label>
+
+                <!-- eMigrate -->
+                <label class="auto-bot-chip" for="chk-emigrate">
+                    <input type="checkbox" id="chk-emigrate" value="emigrate">
+                    <i class="fa-solid fa-file-import"></i>
+                    <span>eMigrate</span>
+                </label>
+
+                <!-- Comp Career -->
+                <label class="auto-bot-chip" for="chk-career">
+                    <input type="checkbox" id="chk-career" value="career">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Comp Career</span>
+                </label>
+
+                <!-- Govt Updates -->
+                <label class="auto-bot-chip" for="chk-updates">
+                    <input type="checkbox" id="chk-updates" value="updates" checked>
+                    <i class="fa-solid fa-clipboard-check"></i>
+                    <span>Updates</span>
+                </label>
+
+            </div>
+            <div style="margin-top:10px;font-size:11px;color:#94a3b8;">
+                <i class="fa-solid fa-circle-info"></i> Sirf selected bots automatically post karenge. eMigrate ke liye pehle text paste karna hoga.
+            </div>
+        </div>
+    </div>
+
+    <style>
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-12px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .auto-bot-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        border: 1.5px solid rgba(22,163,74,0.3);
+        background: rgba(22,163,74,0.07);
+        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all .2s ease;
+        user-select: none;
+    }
+    .auto-bot-chip:has(input:checked) {
+        background: rgba(22,163,74,0.18);
+        border-color: #4ade80;
+        color: #4ade80;
+        box-shadow: 0 0 10px rgba(22,163,74,0.15);
+    }
+    .auto-bot-chip input[type="checkbox"] {
+        accent-color: #4ade80;
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+    }
+    .auto-bot-chip i {
+        font-size: 13px;
+    }
+    </style>
+
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+
+        <!-- ══════════════════════════════════════
+             Tab 1: Email Bot
+        ══════════════════════════════════════ -->
+        <section id="tab-email" class="bot-section active">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-envelope-open-text"></i> Email Automation Bot</h2>
+                    <p>Scans inbox and posts jobs via email data.</p>
+                </div>
+                <div class="bot-controls">
+                    <button id="btn-run-email" class="btn primary-btn"><i class="fa-solid fa-play"></i> Run Email Bot</button>
+                    <button id="btn-stop-email" class="btn danger-btn" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+                </div>
+                <div style="margin-top:18px;">
+                    <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                        <i class="fa-solid fa-list-ol"></i> Max Posts Limit:
+                    </label>
+                    <input type="number" id="email-limit-input" value="3" min="1" class="glass-input"
+                        style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                </div>
+            </div>
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-email-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="email-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 2: Web Scraper — Private Jobs Only
+        ══════════════════════════════════════ -->
+        <section id="tab-competitor" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-spider"></i> Private Web Scraper</h2>
+                    <p>Scrapes Private job listings from LinkedIn, Parexel & career pages.</p>
+                </div>
+
+                <div style="background:rgba(46,125,50,0.08);border:1px solid rgba(46,125,50,0.3);border-radius:12px;padding:16px;">
+                    <div style="display:flex;gap:15px;flex-wrap:wrap;">
+                        <div style="flex:2;min-width:200px;">
+                            <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                                <i class="fa-solid fa-sliders"></i> Source:
+                            </label>
+                            <select id="private-source-select" class="glass-input"
+                                style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;">
+                                <option value="all">All Private Sources (Parexel, LinkedIn, Career Pages)</option>
+                                <option value="parexel">Parexel Careers Only</option>
+                                <option value="linkedin">LinkedIn Jobs Only</option>
+                                <option value="careers">Corporate Career Pages Only</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;min-width:90px;">
+                            <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                                <i class="fa-solid fa-list-ol"></i> Max Posts:
+                            </label>
+                            <input type="number" id="private-limit-input" value="5" min="1" class="glass-input"
+                                style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                        </div>
+                    </div>
+
+                    <div class="bot-controls" style="margin-top:16px;display:flex;gap:10px;">
+                        <button id="btn-run-private-go" class="btn primary-btn" style="background:#2e7d32;color:white;flex:2;">
+                            <i class="fa-solid fa-play"></i> Run Private
+                        </button>
+                        <button id="btn-stop-private" class="btn danger-btn" disabled style="flex:1;">
+                            <i class="fa-solid fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-competitor-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="competitor-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 2.5: Gov Job Scraper (Competitors)
+        ══════════════════════════════════════ -->
+        <section id="tab-gov" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-landmark"></i> Gov Job Scraper</h2>
+                    <p>Scrapes Government job listings from SarkariResult, FreeJobAlert, RojgarResult, JagranJosh, IndGovtJobs, SarkariExam, GovtJobsIndia.</p>
+                </div>
+
+                <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.3);border-radius:12px;padding:16px;">
+                    <div style="margin-bottom:14px;">
+                        <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                            <i class="fa-solid fa-list-ol"></i> Max Posts Limit:
+                        </label>
+                        <input type="number" id="gov-limit-input" value="5" min="1" class="glass-input"
+                            style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                    </div>
+
+                    <div class="bot-controls" style="display:flex;gap:10px;">
+                        <button id="btn-run-gov" class="btn primary-btn" style="background:#2563eb;color:white;flex:2;">
+                            <i class="fa-solid fa-play"></i> Run Gov Scraper
+                        </button>
+                        <button id="btn-stop-gov" class="btn danger-btn" disabled style="flex:1;">
+                            <i class="fa-solid fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-gov-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="gov-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 3: Gulf Jobs
+        ══════════════════════════════════════ -->
+        <section id="tab-gulf" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-earth-asia"></i> Gulf Jobs</h2>
+                    <p>Post verified Gulf & Middle-East job listings.</p>
+                </div>
+
+                <!-- Buttons -->
+                <div class="bot-controls">
+                    <button id="btn-run-gulf-go" class="btn primary-btn" style="background:linear-gradient(135deg,#0d47a1,#1565c0);">
+                        <i class="fa-solid fa-play"></i> Run Gulf
+                    </button>
+                    <button id="btn-stop-gulf" class="btn danger-btn" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+                </div>
+
+                <!-- Gulf source + limit -->
+                <div style="margin-top:18px;background:rgba(13,71,161,0.1);border:1px solid rgba(13,71,161,0.35);border-radius:12px;padding:16px;">
+                    <div style="font-size:13px;font-weight:700;color:#64b5f6;display:flex;align-items:center;gap:8px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;">
+                        <i class="fa-solid fa-earth-asia"></i> Gulf Source
+                    </div>
+                    <div style="display:flex;gap:15px;flex-wrap:wrap;">
+                        <div style="flex:2;min-width:200px;">
+                            <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                                <i class="fa-solid fa-sliders"></i> Source:
+                            </label>
+                            <select id="gulf-source-select" class="glass-input"
+                                style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;">
+                                <option value="all">🌍 All Gulf (LinkedIn Gulf)</option>
+                                <option value="linkedin_gulf">💼 LinkedIn — Dubai / Riyadh / Doha / Kuwait</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;min-width:90px;">
+                            <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                                <i class="fa-solid fa-list-ol"></i> Max Posts:
+                            </label>
+                            <input type="number" id="gulf-limit-input" value="5" min="1" class="glass-input"
+                                style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                        </div>
+                    </div>
+
+                    <!-- Source info cards -->
+                    <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+                        <div style="background:rgba(13,71,161,0.12);border-radius:8px;padding:12px 14px;font-size:12px;color:#90caf9;line-height:1.9;">
+                            💼 <strong style="color:#64b5f6;">LinkedIn Gulf</strong> — Dubai, Riyadh, Doha, Kuwait City ⭐⭐⭐⭐⭐<br>
+                            🇮🇳 <strong style="color:#64b5f6;">eMigrate.gov.in</strong> — Use <code>python run_emigrate.py</code> (copy-paste tool)
+                        </div>
+                        <div style="background:rgba(255,152,0,0.08);border:1px solid rgba(255,152,0,0.25);border-radius:8px;padding:10px 14px;font-size:12px;color:#ffcc80;line-height:1.7;">
+                            ⚠️ <strong>Safety Note:</strong> Only verified sources are used. Posts include safety advisory for candidates. Never pay fees to agents.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-gulf-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="gulf-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 3.5: Company Career Bot
+        ══════════════════════════════════════ -->
+        <section id="tab-career" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-briefcase"></i> Company Career Bot</h2>
+                    <p>Scrapes and posts jobs directly from Greenhouse, Lever, Ashby, Remote OK, and We Work Remotely.</p>
+                </div>
+
+                <div style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.3);border-radius:12px;padding:16px;">
+                    <div style="display:flex;gap:15px;flex-wrap:wrap;">
+                        <div style="flex:2;min-width:200px;">
+                            <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                                <i class="fa-solid fa-sliders"></i> Source:
+                            </label>
+                            <select id="career-source-select" class="glass-input"
+                                style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;">
+                                <option value="all">All Sources (Greenhouse, Lever, Ashby, RemoteOK, WWR, SmartRecruiters, Jobvite, Workday)</option>
+                                <option value="greenhouse">Greenhouse Jobs Only</option>
+                                <option value="lever">Lever Jobs Only</option>
+                                <option value="ashby">Ashby Jobs Only</option>
+                                <option value="remoteok">Remote OK Only</option>
+                                <option value="wwr">We Work Remotely Only</option>
+                                <option value="smartrecruiters">SmartRecruiters Jobs Only</option>
+                                <option value="jobvite">Jobvite Jobs Only</option>
+                                <option value="workday">Workday Jobs Only</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;min-width:90px;">
+                            <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                                <i class="fa-solid fa-list-ol"></i> Max Posts:
+                            </label>
+                            <input type="number" id="career-limit-input" value="5" min="1" class="glass-input"
+                                style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                        </div>
+                    </div>
+
+                    <div class="bot-controls" style="margin-top:16px;display:flex;gap:10px;">
+                        <button id="btn-run-career" class="btn primary-btn" style="background:#7c3aed;color:white;flex:2;">
+                            <i class="fa-solid fa-play"></i> Run Career Bot
+                        </button>
+                        <button id="btn-stop-career" class="btn danger-btn" disabled style="flex:1;">
+                            <i class="fa-solid fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-career-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="career-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 4: Post Updater
+        ══════════════════════════════════════ -->
+        <section id="tab-updater" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-pen-to-square"></i> Post Updater</h2>
+                    <p>Paste link and details to update an existing job.</p>
+                </div>
+                <div class="form-group">
+                    <label>WordPress Post Link</label>
+                    <input type="url" id="update-url" class="glass-input" placeholder="https://jobscheck.in/..." required>
+                </div>
+                <div class="form-group">
+                    <label>New Details / Content</label>
+                    <textarea id="update-details" class="glass-input" rows="5"
+                        placeholder="e.g. Exam date released, Admit card link is..." required></textarea>
+                </div>
+                <button id="btn-run-update" class="btn primary-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Update Post
+                </button>
+            </div>
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-bars-progress"></i> Status</span>
+                </div>
+                <div id="updater-console" class="terminal-box">
+                    <span class="sys-msg">Waiting for input...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 5: eMigrate Copy-Paste Bot
+        ══════════════════════════════════════ -->
+        <section id="tab-emigrate" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-file-import"></i> eMigrate Copy-Paste Job Poster</h2>
+                    <p>Paste job cards text directly from eMigrate.gov.in and publish posts instantly.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+                        <i class="fa-solid fa-paste"></i> Paste Job Card Details Here:
+                    </label>
+                    <textarea id="emigrate-jobs-text" class="glass-input" rows="8"
+                        style="font-family: monospace; font-size: 13px;"
+                        placeholder="Helper (to skilled workers)- BAHRAIN&#10;&#10;Recruiting Agent- KAMAKHYA ENTERPRISES (RA5858966)&#10;&#10;Country of Employment- BAHRAIN&#10;..."></textarea>
+                </div>
+
+                <div style="display:flex;gap:15px;flex-wrap:wrap;margin-bottom:18px;">
+                    <div style="flex:1;min-width:120px;">
+                        <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                            <i class="fa-solid fa-list-ol"></i> Limit (0 = All):
+                        </label>
+                        <input type="number" id="emigrate-limit-input" value="0" min="0" class="glass-input"
+                            style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                    </div>
+                    <div style="flex:2;min-width:200px;display:flex;align-items:flex-end;gap:10px;">
+                        <button id="btn-run-emigrate" class="btn primary-btn" style="background:linear-gradient(135deg,#0284c7,#0369a1);flex:2;">
+                            <i class="fa-solid fa-play"></i> Run eMigrate
+                        </button>
+                        <button id="btn-stop-emigrate" class="btn danger-btn" disabled style="flex:1;">
+                            <i class="fa-solid fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+
+                <div style="background:rgba(2,132,199,0.08);border:1px solid rgba(2,132,199,0.25);border-radius:8px;padding:12px 14px;font-size:12px;color:#7dd3fc;line-height:1.7;">
+                    💡 <strong>Instructions:</strong> Open the eMigrate Overseas Jobs page, copy all the job cards, paste them in the box above, and click Run. The script will automatically filter out duplicates and create clean premium WordPress job posts.
+                </div>
+            </div>
+
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-emigrate-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="emigrate-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 6: Govt Updates (Admit Card / Results / Answer Key / Syllabus)
+        ══════════════════════════════════════ -->
+        <section id="tab-updates" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-clipboard-check"></i> Govt Updates</h2>
+                    <p>Scrapes Admit Cards, Results, Answer Keys & Syllabus from SarkariResult & FreeJobAlert.</p>
+                </div>
+
+                <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:16px;">
+                    <div style="margin-bottom:14px;">
+                        <label style="font-size:12px;font-weight:600;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+                            <i class="fa-solid fa-list-ol"></i> Max Posts Limit (per type):
+                        </label>
+                        <input type="number" id="updates-limit-input" value="5" min="1" class="glass-input"
+                            style="padding:8px 12px;font-size:13px;margin-top:6px;width:100%;border-radius:8px;text-align:center;">
+                    </div>
+
+                    <div class="bot-controls" style="display:flex;gap:10px;">
+                        <button id="btn-run-updates" class="btn primary-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#1e1e1e;font-weight:700;flex:2;">
+                            <i class="fa-solid fa-play"></i> Run Govt Updates
+                        </button>
+                        <button id="btn-stop-updates" class="btn danger-btn" disabled style="flex:1;">
+                            <i class="fa-solid fa-stop"></i> Stop
+                        </button>
+                    </div>
+
+                    <!-- Info -->
+                    <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+                        <div style="background:rgba(245,158,11,0.10);border-radius:8px;padding:12px 14px;font-size:12px;color:#fcd34d;line-height:1.9;">
+                            🎫 <strong>Admit Card</strong> — Hall Ticket / Call Letter download links<br>
+                            📊 <strong>Results</strong> — Exam results, merit lists, cutoff marks<br>
+                            📝 <strong>Answer Key</strong> — Official answer keys & objection windows<br>
+                            📚 <strong>Syllabus</strong> — Exam pattern, syllabus & preparation guides
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="console-container">
+                <div class="console-header">
+                    <span><i class="fa-solid fa-terminal"></i> Terminal Output</span>
+                    <button id="clear-updates-log" class="icon-btn"><i class="fa-solid fa-eraser"></i></button>
+                </div>
+                <div id="updates-console" class="terminal-box">
+                    <span class="sys-msg">Ready to start...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+             Tab 7: Social Media Configuration
+        ══════════════════════════════════════ -->
+        <section id="tab-social" class="bot-section">
+            <div class="card glass-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-share-nodes"></i> Social Media Auto Publishing</h2>
+                    <p>Configure automatic sharing of WordPress jobs to your social media channels.</p>
+                </div>
+                
+                <!-- Facebook Config -->
+                <div style="background:rgba(24,119,242,0.06); border:1px solid rgba(24,119,242,0.2); border-radius:12px; padding:18px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-weight:700; color:#1877f2; font-size:15px; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-brands fa-facebook"></i> Facebook Page
+                        </span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="chk-fb-enabled">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label style="font-size:12px;">Facebook Page ID</label>
+                        <input type="text" id="fb-page-id" class="glass-input" placeholder="e.g. 10482938472910">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label style="font-size:12px;">Meta Access Token (Secrets/Env fallback)</label>
+                        <input type="password" id="fb-access-token" class="glass-input" placeholder="••••••••••••••••••••••••">
+                    </div>
+                </div>
+
+                <!-- Instagram Config -->
+                <div style="background:rgba(225,48,108,0.06); border:1px solid rgba(225,48,108,0.2); border-radius:12px; padding:18px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-weight:700; color:#e1306c; font-size:15px; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-brands fa-instagram"></i> Instagram Business
+                        </span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="chk-ig-enabled">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label style="font-size:12px;">Instagram Business Account ID</label>
+                        <input type="text" id="ig-business-id" class="glass-input" placeholder="e.g. 178414012345678">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label style="font-size:12px;">Instagram Access Token</label>
+                        <input type="password" id="ig-access-token" class="glass-input" placeholder="••••••••••••••••••••••••">
+                    </div>
+                </div>
+
+                <!-- YouTube Config -->
+                <div style="background:rgba(255,0,0,0.06); border:1px solid rgba(255,0,0,0.2); border-radius:12px; padding:18px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-weight:700; color:#ff0000; font-size:15px; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-brands fa-youtube"></i> YouTube Shorts
+                        </span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="chk-yt-enabled">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label style="font-size:12px;">YouTube Data API v3 Key</label>
+                        <input type="password" id="yt-api-key" class="glass-input" placeholder="••••••••••••••••••••••••">
+                    </div>
+                </div>
+
+                <!-- LinkedIn Config -->
+                <div style="background:rgba(10,102,194,0.06); border:1px solid rgba(10,102,194,0.2); border-radius:12px; padding:18px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-weight:700; color:#0a66c2; font-size:15px; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn Company Page
+                        </span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="chk-li-enabled">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px; display:flex; gap:10px;">
+                        <div style="flex:1;">
+                            <label style="font-size:12px;">Client ID</label>
+                            <input type="text" id="li-client-id" class="glass-input" placeholder="Client ID">
+                        </div>
+                        <div style="flex:1;">
+                            <label style="font-size:12px;">Client Secret</label>
+                            <input type="password" id="li-client-secret" class="glass-input" placeholder="••••••••">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Twitter / X Config -->
+                <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:18px; margin-bottom:20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-weight:700; color:#f8fafc; font-size:15px; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-brands fa-x-twitter"></i> X (Twitter)
+                        </span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="chk-tw-enabled">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px; display:flex; gap:10px;">
+                        <div style="flex:1;">
+                            <label style="font-size:12px;">API Key</label>
+                            <input type="text" id="tw-api-key" class="glass-input" placeholder="API Key">
+                        </div>
+                        <div style="flex:1;">
+                            <label style="font-size:12px;">API Secret</label>
+                            <input type="password" id="tw-api-secret" class="glass-input" placeholder="••••••••">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-save-social" class="btn primary-btn" style="background:linear-gradient(135deg,#059669,#10b981); color:#fff; font-weight:700; font-size:14px; width:100%; border:none; border-radius:10px; padding:12px; cursor:pointer;">
+                    <i class="fa-solid fa-save"></i> Save Settings
+                </button>
+            </div>
+            
+            <style>
+                .switch-container {
+                    position: relative;
+                    display: inline-block;
+                    width: 44px;
+                    height: 24px;
+                }
+                .switch-container input {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+                }
+                .slider {
+                    position: absolute;
+                    cursor: pointer;
+                    top: 0; left: 0; right: 0; bottom: 0;
+                    background-color: #334155;
+                    transition: .3s;
+                    border-radius: 24px;
+                }
+                .slider:before {
+                    position: absolute;
+                    content: "";
+                    height: 16px;
+                    width: 16px;
+                    left: 4px;
+                    bottom: 4px;
+                    background-color: #94a3b8;
+                    transition: .3s;
+                    border-radius: 50%;
+                }
+                input:checked + .slider {
+                    background-color: #10b981;
+                }
+                input:checked + .slider:before {
+                    transform: translateX(20px);
+                    background-color: #fff;
+                }
+            </style>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation — 6 tabs -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-target="tab-email">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-competitor">
+            <i class="fa-solid fa-bug"></i>
+            <span>Web Scraper</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-gov">
+            <i class="fa-solid fa-landmark"></i>
+            <span>Gov Job</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-career">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Comp Career</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-gulf">
+            <i class="fa-solid fa-earth-asia"></i>
+            <span>Gulf</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-emigrate">
+            <i class="fa-solid fa-file-import"></i>
+            <span>eMigrate</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-updates">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>Updates</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-social">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>Social</span>
+        </a>
+        <a href="#" class="nav-item" data-target="tab-updater">
+            <i class="fa-solid fa-pen"></i>
+            <span>Updater</span>
+        </a>
+    </nav>
+
+
+    <!-- App Logic -->
+    <script src="/static/js/app.js?v=8"></script>
+</body>
+</html>
