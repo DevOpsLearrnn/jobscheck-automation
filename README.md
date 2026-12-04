@@ -61,10 +61,13 @@ flowchart TD
 | :---: | :---: |
 | ![Government Job Post](docs/screenshots/03_govt_job_post.png) | ![Private Job Post](docs/screenshots/04_private_job_post.png) |
 
-### 3. Category Navigation & Local Flask Control Dashboard
-| Category Listing Page | Flask Control Dashboard (SSE Live Terminal + Auto-Post Scheduler) |
+### 3. Category Navigation & Dynamic Banner Engine
+| Category Listing Page | Category-Aware Multi-Layout Banners (`banner_gen.py`) |
 | :---: | :---: |
-| ![Category Listing](docs/screenshots/05_category_listing.png) | ![Flask Control Dashboard](docs/screenshots/06_control_dashboard.png) |
+| ![Category Listing](docs/screenshots/05_category_listing.png) | ![Dynamic Job Banners](docs/screenshots/07_dynamic_banners.png) |
+
+### 4. Local Flask Control Dashboard
+![Flask Control Dashboard](docs/screenshots/06_control_dashboard.png)
 
 ---
 
@@ -83,17 +86,17 @@ flowchart TD
    * **Duplicate Prevention:** Checks Advertisement Number, normalized Apply Online URL, and organization/title word overlap against existing WordPress posts + `visited_urls.txt` cache.
    * **Pre-Publish QC Gate:** Verifies required fields, current recruitment year, blocks competitor domains from leaking into Apply links, and validates HTTP reachability of apply/PDF links before publishing.
 
-4. **Automated Banner & Short-Video Generation (`bot/src/banner_gen.py`, `bot/src/video_gen.py`, `bot/src/shorts_gen.py`):**
-   * Fetches company logos (`normalize_job_data.py`), renders branded WebP featured banners using **Pillow** (with cross-platform font fallback via `font_helper.py`), and produces **1080×1920 vertical MP4 Reels/Shorts** using **MoviePy** with category-matched background clips and audio.
+4. **Dynamic Category-Aware Banner & Short-Video Generation (`bot/src/banner_gen.py`, `bot/src/video_gen.py`, `bot/src/shorts_gen.py`):**
+   * Fetches company logos (`normalize_job_data.py`), picks sector-matched color palettes (*Defence & Police*, *Banking & Finance*, *Railway & Metro*, *Admit Card*, *Result & Key*, *Tech & Engineering*), rotates across **4 distinct graphic layouts** with organization monograms (`GPRB`, `RBI`, `SSC`, etc.), and renders branded WebP banners with **Pillow** plus **1080×1920 vertical MP4 Reels/Shorts** with **MoviePy**.
 
 5. **Omni-Channel Publishing & Zero-Bloat Cleanup (`bot/src/wp_publisher.py`, `bot/src/social_publisher.py`, `bot/src/youtube_uploader.py`):**
    * **WordPress:** Publishes via `/wp-json/wp/v2/posts` with auto-mapped categories, SEO tags, featured media, and custom post meta (`_company_logo_url`, `_job_vacancies`).
    * **Facebook & Instagram Reels:** Generates viral platform-tailored captions with **UTM parameters** (`utm_source=facebook|instagram|youtube`) for GA4 attribution, temporarily hosts MP4s on WordPress for Instagram Graph API ingestion, and **automatically deletes the temporary media file** after 30s to keep hosting storage clean.
    * **YouTube Shorts:** Uploads vertical videos with multi-credential OAuth fallback and automatic token refresh.
 
-6. **WordPress Custom UI & Bot/GA4 Traffic Protection (`wordpress_theme/`, WordPress Snippet #128):**
-   * Custom theme injection (`design_upgrade_v5.php`, `jc_full_templates.php`) bypassing heavy theme overhead on homepage and category pages.
-   * Server-side PHP + priority `<head>` client-side guard (`#jc-bot-ga-guard`) compatible with LiteSpeed Cache that blocks aggressive scrapers, disables XML-RPC abuse, and prevents headless/preview bots from inflating Google Analytics (`GA4`) metrics while keeping SEO crawlers and social link previews intact.
+6. **WordPress / Hostinger UI & Live PHP Snippets (`wordpress_theme/`, `wordpress_theme/live_snippets/`):**
+   * Hosted on **Hostinger (LiteSpeed + PHP 8.3)** with **Elementor Homepage (`homepage_elementor_page.html`)** and **Rank Math SEO**.
+   * Exported sanitized live PHP Code Snippets (`wordpress_theme/live_snippets/`) powering `[latest_jobs_paginated]`, `[latest_jobs_only]`, `[latest_private_jobs]`, `[latest_admit_card]`, `[latest_results]`, WP-Cron Adzuna/Jooble importers, global card styling, and homepage typography balancing (`130_homepage_font_balance.php`).
 
 ---
 
@@ -145,7 +148,10 @@ jobscheck-automation/
 │   ├── templates/index.html        # Dark-mode control dashboard UI
 │   └── static/                     # Frontend CSS & JS
 ├── email_bot/                      # Standalone Gmail IMAP alert processor
-├── wordpress_theme/                # WordPress custom UI templates & CSS injection scripts
+├── wordpress_theme/                # WordPress / Hostinger templates, CSS & live PHP snippets
+│   ├── README.md                   # WordPress & Hostinger stack overview
+│   ├── homepage_elementor_page.html # Live Elementor homepage HTML/CSS/shortcodes
+│   └── live_snippets/              # Sanitized production PHP Code Snippets (5,6,9-14,130)
 ├── docs/screenshots/               # Live website & dashboard showcase screenshots
 ├── .env.example                    # Environment variable template
 ├── operating_guide.md              # Detailed setup & Meta/YouTube token guide
