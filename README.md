@@ -51,20 +51,20 @@ flowchart TD
 
 ## Live Screenshots
 
-### 1. Website Frontend (`jobscheck.in`) — Desktop & Mobile
-| Desktop View | Mobile Responsive View |
+### 1. Full Homepage (`jobscheck.in`) — Desktop (Full-Page) & Mobile
+| Full-Page Desktop View (Top to Bottom) | Mobile Responsive View |
 | :---: | :---: |
-| ![JobsCheck Desktop Homepage](docs/screenshots/01_homepage_desktop.png) | ![JobsCheck Mobile Homepage](docs/screenshots/02_homepage_mobile.png) |
+| ![JobsCheck Full Desktop Homepage](docs/screenshots/01_homepage_desktop.png) | ![JobsCheck Mobile Homepage](docs/screenshots/02_homepage_mobile.png) |
 
-### 2. AI-Structured Job Pages (Government & Private)
-| Government Recruitment Post (Structured Dates, Advt No & Tables) | Corporate / Private Job Post (Experience, Salary, Mode & Openings) |
+### 2. Private Category Multi-Color Banners & Banner Engine (`banner_gen.py`)
+| Private Jobs Listing (Live Multi-Color Banners) | Category-Aware Multi-Layout Banners (`banner_gen.py`) |
 | :---: | :---: |
-| ![Government Job Post](docs/screenshots/03_govt_job_post.png) | ![Private Job Post](docs/screenshots/04_private_job_post.png) |
+| ![Private Category Multi-Color Banners](docs/screenshots/05_category_listing.png) | ![Dynamic Job Banners](docs/screenshots/07_dynamic_banners.png) |
 
-### 3. Category Navigation & Dynamic Banner Engine
-| Category Listing Page | Category-Aware Multi-Layout Banners (`banner_gen.py`) |
-| :---: | :---: |
-| ![Category Listing](docs/screenshots/05_category_listing.png) | ![Dynamic Job Banners](docs/screenshots/07_dynamic_banners.png) |
+### 3. Full AI-Structured Job Pages (Govt & Private Inside Views)
+| Govt Recruitment Post — Full View (GPRB 13,152 Vacancies) | Private Tech Post — Full View (Stripe Product Lead) | Corporate Ops Post — Full View (Stripe Process Optimization) |
+| :---: | :---: | :---: |
+| ![Government Job Post Full](docs/screenshots/03_govt_job_post.png) | ![Private Job Post 1 Full](docs/screenshots/04_private_job_post.png) | ![Private Job Post 2 Full](docs/screenshots/08_private_job_post_2.png) |
 
 ### 4. Local Flask Control Dashboard
 ![Flask Control Dashboard](docs/screenshots/06_control_dashboard.png)
